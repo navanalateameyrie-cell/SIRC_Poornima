@@ -4,10 +4,15 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Find Polling Booth · CS POORNIMA NATTERY SRINIVASAN · Ballot No. 11 · SIRC Election 2026</title>
-<meta name="description" content="Find your allotted ICSI SIRC 2026 polling booth, locate nearest booths via GPS, or browse all 18 SIRC polling booths across South India. Vote 1st Preference for CS Poornima Nattery Srinivasan — Ballot No. 11." />
+<meta name="description" content="Find your allotted ICSI SIRC 2026 polling booth, locate nearest booths via GPS, or browse all 18 SIRC polling booths across South India." />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <link rel="apple-touch-icon" href="candidate-head.webp" />
 <meta name="theme-color" content="#4A1426" />
+<script>
+  if (Date.now() >= Date.parse('2026-12-16T00:00:00+05:30')) {
+    document.documentElement.classList.add('vote-gated-on');
+  }
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -35,6 +40,8 @@
     --shadow-lg:0 20px 48px rgba(61,15,30,.18);
   }
   *{box-sizing:border-box}
+  html:not(.vote-gated-on) .vote-appeal-gated{display:none !important}
+  html.vote-gated-on .vote-appeal-pre{display:none !important}
   html{scroll-behavior:smooth; overflow-x:hidden}
   body{
     margin:0;
@@ -226,36 +233,70 @@
     .hero-ballot .n{width:26px; height:26px; font-size:.98rem}
   }
 
-  /* 3-Mode Switcher */
-  .switcher-wrap{
-    position:relative; z-index:10; margin-top:-1.35rem; margin-bottom:1rem;
+  /* 3-Card Hub Menu */
+  .hub-wrap{
+    max-width:560px; margin:1.35rem auto 1.75rem;
   }
-  @media(min-width:640px){
-    .switcher-wrap{margin-top:-1.65rem; margin-bottom:1.85rem}
+  .hub-head{
+    text-align:center; margin-bottom:1.15rem;
   }
-  .tabs{
-    display:grid; grid-template-columns:repeat(3, 1fr); gap:6px;
-    background:#fff; padding:6px; border-radius:16px;
-    box-shadow:var(--shadow-lg); border:1px solid var(--line);
+  .hub-head h2{
+    font-family:var(--head); font-weight:800; font-size:clamp(1.35rem, 3.6vw, 1.7rem);
+    color:#4A1426; margin-bottom:.25rem;
   }
-  .tab-btn{
-    display:flex; align-items:center; justify-content:center; gap:.4rem;
-    min-height:44px; padding:10px 6px; border-radius:11px; border:1px solid transparent;
-    background:transparent; color:var(--maroon); font-family:var(--head); font-weight:700; font-size:12.5px;
-    line-height:1.2; cursor:pointer; transition:all .18s; text-align:center;
+  .hub-head p{
+    margin:0; font-family:var(--head); font-weight:600; font-size:.9rem; color:var(--muted);
   }
-  @media(min-width:480px){
-    .tabs{border-radius:20px}
-    .tab-btn{min-height:48px; padding:.75rem 1rem; font-size:.92rem; border-radius:13px}
+  .hub-cards{
+    display:flex; flex-direction:column; gap:14px;
   }
-  .tab-btn:hover{background:var(--cream-2)}
-  .tab-btn.active{
-    background:linear-gradient(135deg, var(--pink), var(--pink-deep));
-    color:#fff; box-shadow:0 6px 18px rgba(200,29,119,.3);
+  .hub-card{
+    width:100%; border-radius:18px; padding:18px 20px;
+    display:flex; align-items:center; gap:14px; text-align:left;
+    cursor:pointer; transition:transform .18s, box-shadow .18s;
+    box-shadow:var(--shadow); border:2px solid transparent;
   }
+  .hub-card:hover{transform:translateY(-2px); box-shadow:var(--shadow-lg)}
+  .hub-card:active{transform:translateY(0)}
+  .hub-card.maroon{background:#4A1426; color:#FFFFFF}
+  .hub-card.gold{background:#F7C631; color:#4A1426}
+  .hub-card.white{background:#FFFFFF; color:#4A1426; border-color:#4A1426}
+  .hub-ic{
+    width:48px; height:48px; border-radius:12px; flex:none;
+    display:inline-flex; align-items:center; justify-content:center;
+    font-size:1.35rem;
+  }
+  .hub-card.maroon .hub-ic{background:#F7C631; color:#4A1426}
+  .hub-card.gold .hub-ic{background:#4A1426; color:#F7C631}
+  .hub-card.white .hub-ic{background:#4A1426; color:#FFFFFF}
+  .hub-card-body{flex:1; min-width:0}
+  .hub-card-title{font-family:var(--head); font-weight:800; font-size:18px; line-height:1.2}
+  .hub-card-sub{font-size:13px; margin-top:3px; line-height:1.35}
+  .hub-card.maroon .hub-card-sub{color:#FDF7E2}
+  .hub-card.gold .hub-card-sub{color:#222222}
+  .hub-card.white .hub-card-sub{color:#475569}
+  .hub-chev{
+    font-family:var(--head); font-weight:700; font-size:1.65rem; line-height:1;
+    flex:none; padding-left:4px;
+  }
+  .hub-card.maroon .hub-chev{color:#FFFFFF}
+  .hub-card.gold .hub-chev, .hub-card.white .hub-chev{color:#4A1426}
+
+  /* Sub-View Top Back Link */
+  .subview-wrap{display:none; padding-top:1.15rem}
+  .subview-wrap.active{display:block}
+  .subview-topbar{margin-bottom:.85rem}
+  .btn-all-options{
+    display:inline-flex; align-items:center; gap:.4rem;
+    min-height:44px; padding:.45rem 1rem; border-radius:999px;
+    border:1.5px solid #4A1426; background:#FFFFFF; color:#4A1426;
+    font-family:var(--head); font-weight:700; font-size:.84rem;
+    cursor:pointer; transition:.18s;
+  }
+  .btn-all-options:hover{background:var(--cream-2)}
 
   /* Panels */
-  .panel{display:none; padding-bottom:2.4rem}
+  .panel{display:none; padding-bottom:2rem}
   .panel.active{display:block; animation:fadeIn .2s ease}
   @keyframes fadeIn{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
 
@@ -294,67 +335,33 @@
     font-family:var(--head); font-size:.85rem; font-weight:700; color:var(--maroon);
   }
 
-  /* Voter Result Card */
-  .voter-card{
-    background:#fff; border:2px solid var(--line); border-radius:16px;
-    padding:14px; margin-bottom:.75rem; box-shadow:var(--shadow);
+  /* Official ICSI Polling Slip Table */
+  .slip-wrap{margin-bottom:1rem}
+  .slip-greeting{
+    font-family:var(--head); font-weight:700; font-size:18px; color:#111827;
+    margin:0 0 10px; line-height:1.3;
   }
-  .voter-top{
-    display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:8px;
-    padding-bottom:8px; border-bottom:1px dashed #e2d1a8; margin-bottom:8px;
+  @media(min-width:640px){ .slip-greeting{font-size:20px} }
+  .slip-table{
+    border:2.5px solid #0F2942; border-radius:4px; overflow:hidden; background:#FFFFFF;
   }
-  .voter-name{font-family:var(--head); font-weight:800; font-size:1.06rem; color:var(--maroon)}
-  .voter-meta{display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; font-size:.78rem; font-weight:700}
-  .pill-mem{background:var(--cream-2); color:var(--maroon); padding:.2rem .6rem; border-radius:999px; border:1px solid #e2d1a8}
-  .pill-serial{background:#f3edf0; color:var(--maroon-deep); padding:.2rem .6rem; border-radius:999px}
-  .vote-badge{
-    display:inline-flex; align-items:center; gap:.3rem;
-    padding:.3rem .72rem; border-radius:999px; font-family:var(--head); font-weight:800; font-size:.72rem;
-    text-transform:uppercase; letter-spacing:.04em;
+  .slip-head{
+    background:#284B32; color:#FFFFFF; text-align:center;
+    font-family:var(--head); font-weight:700; font-size:18px;
+    padding:12px 14px;
   }
-  .vote-badge.physical{background:#ffe8f4; color:var(--pink-deep); border:1px solid #f7b7d8}
-  .vote-badge.evoting{background:#e3f4f8; color:var(--teal); border:1px solid #b5dfe9}
-
-  .booth-highlight{
-    display:grid; grid-template-columns:auto 1fr; gap:10px; align-items:center;
-    background:linear-gradient(135deg, var(--cream) 0%, var(--cream-2) 100%);
-    border:1.5px solid #e8d49e; border-radius:12px; padding:10px; margin-bottom:8px;
+  .slip-row{
+    display:grid; grid-template-columns:1fr 1fr; align-items:center; text-align:center;
+    padding:13px 10px; gap:10px; font-size:.88rem; color:#111827;
   }
-  .booth-num-box{
-    min-width:66px; padding:.45rem .65rem; border-radius:10px;
-    background:var(--maroon); color:var(--gold); text-align:center;
-    font-family:var(--head); font-weight:800; line-height:1.1;
-  }
-  .booth-num-box small{display:block; font-size:.6rem; letter-spacing:.1em; text-transform:uppercase; color:#f4dde4; margin-bottom:2px}
-  .booth-num-box span{font-size:1.12rem}
-  .booth-city-lbl{font-family:var(--head); font-weight:800; font-size:.94rem; color:var(--maroon)}
-  .booth-addr-txt{font-size:.82rem; color:var(--charcoal); margin-top:2px; line-height:1.4}
-
-  .detail-grid{display:grid; grid-template-columns:1fr; gap:8px; margin-bottom:8px}
-  @media(min-width:600px){ .detail-grid{grid-template-columns:1fr 1fr} }
-  .detail-item{background:#fcfaf3; border:1px solid #efe4c8; border-radius:10px; padding:8px 10px}
-  .detail-item .k{font-size:.68rem; text-transform:uppercase; letter-spacing:.08em; font-weight:700; color:var(--muted)}
-  .detail-item .v{font-size:.84rem; font-weight:600; color:var(--maroon-deep); margin-top:2px}
-
-  .sirc-rule-note{
-    display:flex; align-items:flex-start; gap:.45rem;
-    background:#fff8db; border-left:4px solid var(--gold-deep);
-    border-radius:9px; padding:8px 10px; font-size:.78rem; font-weight:600; color:var(--maroon-deep);
-    margin-bottom:8px; line-height:1.38;
-  }
-  .card-actions{display:flex; flex-wrap:wrap; gap:8px}
-  .card-actions .btn{flex:1 1 140px; min-height:44px; font-size:.82rem; padding:.55rem .85rem}
-
-  @media(min-width:640px){
-    .voter-card{padding:1.25rem; border-radius:18px}
-    .voter-top{padding-bottom:.9rem; margin-bottom:.9rem; gap:.75rem}
-    .voter-name{font-size:1.18rem}
-    .booth-highlight{padding:.95rem 1rem; margin-bottom:.95rem}
-    .detail-grid{gap:.55rem; margin-bottom:1rem}
-    .detail-item{padding:.65rem .85rem}
-    .sirc-rule-note{padding:.7rem .9rem; font-size:.84rem; margin-bottom:1rem}
-    .card-actions .btn{font-size:.86rem; padding:.65rem 1rem}
-  }
+  @media(min-width:640px){ .slip-row{padding:16px 12px; font-size:.94rem} }
+  .slip-row.odd{background:#FDF0D5}
+  .slip-row.even{background:#FFFFFF}
+  .slip-k{font-weight:700; color:#111827}
+  .slip-v{font-weight:500; color:#111827; word-break:break-word; line-height:1.4}
+  .slip-v.booth-code{font-family:var(--head); font-weight:800; color:#4A1426}
+  .card-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .card-actions .btn{flex:1 1 140px; min-height:44px; font-size:.84rem; padding:.58rem .95rem}
 
   .empty-state{
     text-align:center; padding:1.6rem 1rem;
@@ -406,74 +413,99 @@
     font-family:var(--head); font-weight:800; font-size:.72rem;
     padding:.26rem .65rem; border-radius:999px; text-transform:uppercase; letter-spacing:.04em;
   }
-  /* Compact 2-Column Location Selector & Active Location Bar */
-  .near-selector-card{
+  /* Tab 2: Booths Near Me (Exact Reference Card Layout) */
+  .near-trigger-box{
+    display:flex; justify-content:center; align-items:center;
     background:#fff; border:1px solid var(--line); border-radius:16px;
-    padding:12px; margin-bottom:1rem; box-shadow:var(--shadow);
+    padding:1.25rem; margin-bottom:1rem; box-shadow:var(--shadow);
   }
-  @media(min-width:640px){ .near-selector-card{padding:14px} }
-  .near-selector-grid{
-    display:grid; grid-template-columns:1fr; gap:10px; align-items:center;
-  }
-  @media(min-width:540px){
-    .near-selector-grid{grid-template-columns:1fr 1fr; gap:12px}
-  }
-  .btn-gps-compact{
-    width:100%; height:46px; min-height:46px; border-radius:10px;
+  .btn-gps-only{
+    width:100%; max-width:340px; height:48px; min-height:48px; border-radius:12px;
     background:#C81D77; color:#fff; border:none;
-    font-family:var(--head); font-weight:700; font-size:.88rem;
-    display:inline-flex; align-items:center; justify-content:center; gap:.45rem;
-    cursor:pointer; box-shadow:0 6px 16px rgba(200,29,119,.26); transition:.18s;
+    font-family:var(--head); font-weight:700; font-size:.94rem;
+    display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+    cursor:pointer; box-shadow:0 6px 18px rgba(200,29,119,.28); transition:.18s;
   }
-  .btn-gps-compact:hover{background:#b01767; transform:translateY(-1px)}
-  .city-select-input{
-    width:100%; height:46px; border-radius:10px;
-    border:1.5px solid #E5A922; background:#FDF7E2; color:#222222;
-    font-family:var(--head); font-weight:600; font-size:.88rem;
-    padding:0 12px; cursor:pointer;
+  .btn-gps-only:hover{background:#b01767; transform:translateY(-1px)}
+
+  .near-featured-card{
+    background:#fff; border:1px solid var(--line); border-radius:18px;
+    padding:1.15rem; margin-bottom:1rem; box-shadow:var(--shadow);
   }
-  .city-select-input:focus{outline:none; border-color:#C81D77; background:#fff}
-  .active-loc-bar{
-    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;
-    padding:10px 14px; background:#FDF7E2; border:1.5px solid #E5A922;
-    border-radius:12px; margin-bottom:.9rem; font-size:.84rem; color:var(--maroon-deep);
+  @media(min-width:640px){ .near-featured-card{padding:1.4rem} }
+  .near-metric-row{display:flex; align-items:baseline; gap:.45rem; flex-wrap:wrap; margin-bottom:.65rem}
+  .near-metric-num{
+    font-family:var(--head); font-weight:800; font-size:30px; line-height:1;
+    color:#4A1426; letter-spacing:-.02em;
   }
-  .active-loc-left{display:flex; align-items:center; gap:8px; font-family:var(--head); font-weight:700; min-width:0}
-  .loc-dot{width:9px; height:9px; border-radius:50%; background:#16a34a; flex:none}
-  .active-loc-actions{display:flex; align-items:center; gap:6px; flex:none}
-  .btn-change-loc{
-    min-height:34px; padding:5px 11px; border-radius:999px;
-    border:1px solid var(--maroon); background:#fff; color:var(--maroon);
-    font-family:var(--head); font-weight:700; font-size:.76rem; cursor:pointer;
-  }
-  .btn-change-loc:hover{background:var(--cream-2)}
-  .btn-refresh-ic{
-    width:34px; height:34px; border-radius:50%; border:1px solid #d9c89c;
-    background:#fff; color:var(--maroon); font-weight:800; font-size:.92rem;
-    display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
-  }
-  .btn-refresh-ic:hover{background:var(--cream-2)}
-  .nearest-featured{
-    background:linear-gradient(135deg, #ffffff 0%, #f1fbf4 100%);
-    border:2px solid #16a34a; border-radius:18px;
-    padding:1.2rem; margin-bottom:1.1rem; box-shadow:var(--shadow-lg);
-  }
-  @media(min-width:640px){ .nearest-featured{padding:1.45rem} }
-  .nearest-featured-kicker{
-    font-family:var(--head); font-weight:800; font-size:.76rem; letter-spacing:.08em;
-    text-transform:uppercase; color:#15803d; margin-bottom:.45rem;
-  }
-  .nearest-green-badge{
-    display:inline-flex; align-items:center; gap:.35rem;
-    background:#16a34a; color:#fff;
+  .near-metric-sub{font-size:.88rem; font-weight:600; color:var(--muted)}
+  .near-title-row{display:flex; align-items:center; flex-wrap:wrap; gap:.55rem; margin-bottom:.4rem}
+  .near-booth-badge{
+    display:inline-flex; align-items:center;
+    background:#4A1426; color:#F7C631;
     font-family:var(--head); font-weight:800; font-size:.78rem;
-    padding:.32rem .8rem; border-radius:999px; letter-spacing:.03em;
+    padding:.28rem .72rem; border-radius:999px; flex:none;
   }
-  .near-subhead{
-    font-family:var(--head); font-weight:800; font-size:.95rem; color:var(--maroon);
-    margin:1rem 0 .7rem;
+  .near-venue-title{font-family:var(--head); font-weight:800; font-size:1.05rem; color:#4A1426; line-height:1.25}
+  .near-addr{font-size:.87rem; color:#222222; line-height:1.45; margin-bottom:.75rem}
+  .near-date-strip{
+    background:#FDF7E2; border-left:3px solid #F7C631;
+    border-radius:8px; padding:.55rem .85rem; margin-bottom:.85rem;
+    font-family:var(--head); font-size:.82rem; font-weight:700; color:#4A1426;
   }
-  .near-toggle-wrap{text-align:center; margin-top:1.1rem}
+  .near-map-frame{
+    width:100%; height:190px; border:0; border-radius:12px; display:block;
+    background:#f3ead2; margin-bottom:.9rem;
+  }
+  .near-actions-2col{
+    display:grid; grid-template-columns:1fr 1fr; gap:.65rem;
+  }
+  .btn-dir-maroon{
+    height:46px; min-height:46px; border-radius:12px; border:none;
+    background:#4A1426; color:#F7C631;
+    font-family:var(--head); font-weight:700; font-size:.88rem;
+    display:inline-flex; align-items:center; justify-content:center; gap:.4rem;
+    transition:.18s; text-align:center;
+  }
+  .btn-dir-maroon:hover{background:#3D0F1E}
+  .btn-wa-rect{
+    height:46px; min-height:46px; border-radius:12px; border:none;
+    background:#25D366; color:#fff;
+    font-family:var(--head); font-weight:700; font-size:.88rem;
+    display:inline-flex; align-items:center; justify-content:center; gap:.4rem;
+    transition:.18s; text-align:center;
+  }
+  .btn-wa-rect:hover{background:#1da851}
+
+  .near-others-card{
+    background:#fff; border:1px solid var(--line); border-radius:18px;
+    padding:1rem 1.15rem; margin-bottom:.9rem; box-shadow:var(--shadow);
+  }
+  .near-others-card h3{
+    font-family:var(--head); font-weight:800; font-size:.98rem; color:#4A1426;
+    margin:0 0 .5rem;
+  }
+  .near-other-row{
+    width:100%; background:transparent; border:none; border-top:1px solid #f0e6cc;
+    padding:.75rem .25rem; cursor:pointer; text-align:left;
+    display:flex; align-items:center; justify-content:space-between; gap:.75rem;
+    min-height:46px; transition:background .15s;
+  }
+  .near-other-row:hover{background:#FDF7E2}
+  .near-other-left{font-size:.86rem; color:#222222; min-width:0; line-height:1.35}
+  .near-other-left strong{font-family:var(--head); color:#4A1426}
+  .near-other-dist{
+    font-family:var(--head); font-weight:700; font-size:.84rem; color:#4A1426;
+    white-space:nowrap; flex:none;
+  }
+  .btn-check-again{
+    width:100%; height:46px; min-height:46px; border-radius:12px;
+    border:1.5px solid #4A1426; background:#fff; color:#4A1426;
+    font-family:var(--head); font-weight:800; font-size:.9rem;
+    display:inline-flex; align-items:center; justify-content:center; gap:.45rem;
+    cursor:pointer; transition:.18s;
+  }
+  .btn-check-again:hover{background:#FDF7E2}
 
   /* Tab 3: All Booths */
   .filter-panel{
@@ -628,7 +660,7 @@
 </head>
 <body>
 
-<div class="ribbon">15th REGIONAL COUNCIL ELECTIONS OF THE ICSI &nbsp;•&nbsp; Ballot No. 11 — CS POORNIMA NATTERY SRINIVASAN</div>
+<div class="ribbon">15th REGIONAL &amp; CENTRAL COUNCIL ELECTIONS OF THE ICSI &nbsp;•&nbsp; Ballot No. 11 — CS POORNIMA NATTERY SRINIVASAN</div>
 
 <header class="nav" id="nav">
   <div class="nav-inner">
@@ -647,7 +679,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
         Find Polling Booth
       </a>
-      <a class="btn btn-pink nav-cta" href="index.html#elections">Vote Ballot No. 11</a>
+      <a class="btn btn-pink nav-cta vote-appeal-gated" href="index.html#elections">Vote Ballot No. 11</a>
     </nav>
     <button class="hamburger" id="openMenu" type="button" aria-label="Open menu" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -671,7 +703,7 @@
     <a href="index.html#elections">Elections</a>
     <a href="index.html#contact">Contact</a>
     <a href="booth-locator.html" class="active">Find Polling Booth</a>
-    <a class="btn btn-pink" href="index.html#elections">Vote Ballot No. 11</a>
+    <a class="btn btn-pink vote-appeal-gated" href="index.html#elections">Vote Ballot No. 11</a>
   </nav>
 </aside>
 
@@ -682,7 +714,7 @@
       <div class="hero-center">
         <img class="hero-avatar" src="candidate-head.webp" alt="CS Poornima Nattery Srinivasan" />
         <div class="hero-copy">
-          <div class="hero-eyebrow">15TH REGIONAL COUNCIL ELECTIONS OF THE ICSI · SIRC 2026</div>
+          <div class="hero-eyebrow">15TH REGIONAL &amp; CENTRAL COUNCIL ELECTIONS OF THE ICSI · SIRC 2026</div>
           <h1>Know Your Polling Booth</h1>
           <p>Search by Membership or Mobile No., locate nearby booths via GPS, or browse all 18 SIRC booths.</p>
         </div>
@@ -693,23 +725,50 @@
 </section>
 
 <main class="wrap">
-  <!-- 3-MODE SWITCHER -->
-  <div class="switcher-wrap">
-    <div class="tabs" role="tablist" aria-label="Polling Booth Locator Modes">
-      <button class="tab-btn active" id="tab-find" role="tab" aria-selected="true" aria-controls="panel-find" data-tab="find" type="button">
-        <span>Find My Booth</span>
+  <!-- INITIAL 3-CARD HUB MENU -->
+  <section class="hub-wrap" id="hubMenuView" aria-label="Know Your Polling Booth Options">
+    <div class="hub-head">
+      <h2>Know Your Polling Booth</h2>
+      <p>ICSI Election 2026 · 17 &amp; 18 December</p>
+    </div>
+    <div class="hub-cards">
+      <button type="button" class="hub-card maroon" data-view="find">
+        <span class="hub-ic" aria-hidden="true">🔍</span>
+        <span class="hub-card-body">
+          <div class="hub-card-title">Find my booth</div>
+          <div class="hub-card-sub">Using your ACS / FCS membership number or phone</div>
+        </span>
+        <span class="hub-chev" aria-hidden="true">›</span>
       </button>
-      <button class="tab-btn" id="tab-near" role="tab" aria-selected="false" aria-controls="panel-near" data-tab="near" type="button">
-        <span>Booths Near Me</span>
+
+      <button type="button" class="hub-card gold" data-view="near">
+        <span class="hub-ic" aria-hidden="true">📍</span>
+        <span class="hub-card-body">
+          <div class="hub-card-title">Booth near me</div>
+          <div class="hub-card-sub">Nearest polling booth from my current location</div>
+        </span>
+        <span class="hub-chev" aria-hidden="true">›</span>
       </button>
-      <button class="tab-btn" id="tab-booths" role="tab" aria-selected="false" aria-controls="panel-booths" data-tab="booths" type="button">
-        <span>All Booths (18)</span>
+
+      <button type="button" class="hub-card white" data-view="booths">
+        <span class="hub-ic" aria-hidden="true">🗺️</span>
+        <span class="hub-card-body">
+          <div class="hub-card-title">All booths</div>
+          <div class="hub-card-sub">All 18 polling booths with address &amp; map</div>
+        </span>
+        <span class="hub-chev" aria-hidden="true">›</span>
       </button>
     </div>
-  </div>
+  </section>
 
-  <!-- TAB 1: FIND MY BOOTH -->
-  <section class="panel active" id="panel-find" role="tabpanel" aria-labelledby="tab-find">
+  <!-- ACTIVE SUB-VIEW -->
+  <div class="subview-wrap" id="activeSubView">
+    <div class="subview-topbar">
+      <button type="button" class="btn-all-options" id="backToHubBtn">← All Options</button>
+    </div>
+
+    <!-- VIEW 1: FIND MY BOOTH -->
+    <section class="panel" id="panel-find" aria-label="Find my booth">
     <div class="card">
       <div id="find-booth-form-box">
         <div class="search-head">
@@ -735,25 +794,10 @@
 
   <!-- TAB 2: BOOTHS NEAR ME -->
   <section class="panel" id="panel-near" role="tabpanel" aria-labelledby="tab-near">
-    <div class="near-selector-card" id="nearSelectorCard">
-      <div class="near-selector-grid">
-        <button type="button" class="btn-gps-compact" id="gpsBtn">
-          📍 Use My Current Location
-        </button>
-        <select id="nearCitySelect" class="city-select-input" aria-label="Select City or District">
-          <option value="">Select City / District...</option>
-          <option value="Coimbatore">Coimbatore</option>
-          <option value="Erode / Salem">Erode / Salem</option>
-          <option value="Chennai">Chennai</option>
-          <option value="Bengaluru">Bengaluru</option>
-          <option value="Hyderabad">Hyderabad</option>
-          <option value="Kochi">Kochi</option>
-          <option value="Thiruvananthapuram">Thiruvananthapuram</option>
-          <option value="Thrissur">Thrissur</option>
-          <option value="Visakhapatnam">Visakhapatnam</option>
-          <option value="Kanchipuram">Kanchipuram</option>
-        </select>
-      </div>
+    <div class="near-trigger-box" id="nearSelectorCard">
+      <button type="button" class="btn-gps-only" id="gpsBtn">
+        📍 Use My Current Location
+      </button>
     </div>
 
     <div class="spinner-box" id="gpsSpinner" aria-live="polite">
@@ -778,18 +822,8 @@
     </div>
 
     <div id="allBoothsList"></div>
-
-    <div class="evote-card">
-      <div>
-        <h3>💻 Remote E-Voting (Other Places)</h3>
-        <p><strong>Date &amp; Timings:</strong> Friday, 18th December 2026 · 08:00 AM – 08:00 PM.<br>
-        Members in cities without a physical polling booth vote via Remote E-Voting. Note: Members allotted physical polling booths can vote from <strong>any booth</strong> in the SIRC region.</p>
-      </div>
-      <a class="btn btn-maroon" href="https://www.icsi.edu/election-2026" target="_blank" rel="noopener">
-        Visit ICSI Election Portal ↗
-      </a>
-    </div>
   </section>
+  </div>
 
   <!-- HOW TO VOTE: OFFICIAL ICSI ELECTRONIC VOTING PROCESS -->
   <section class="video-guide-card" id="videoGuideCard" aria-labelledby="videoGuideHeading">
@@ -812,11 +846,11 @@
       <div class="video-steps-grid">
         <div class="video-step-box">
           <h3>🏛️ 1. Venue Voting (At Polling Booth)</h3>
-          <p>Carry Membership ID or Govt. Photo ID (Aadhaar, Passport, Driving Licence, Voter ID, or PAN) &rarr; Verify identity &amp; collect OTP &rarr; Sign register &amp; get inked &rarr; Enter voting chamber, log in with Membership ID + OTP &rarr; Select Regional Council Election &rarr; Mark <strong>Preference &ldquo;1&rdquo;</strong> against <strong>CS POORNIMA NATTERY SRINIVASAN (Ballot No. 11)</strong> &rarr; Review &amp; Click <strong>Confirm</strong>.</p>
+          <p>Carry Membership ID or Govt. Photo ID (Aadhaar, Passport, Driving Licence, Voter ID, or PAN) &rarr; Verify identity &amp; collect OTP &rarr; Sign register &amp; get inked &rarr; Enter voting chamber, log in with Membership ID + OTP &rarr; Select Regional &amp; Central Council Election &rarr; Mark <span class="vote-appeal-gated"><strong>Preference &ldquo;1&rdquo;</strong> against <strong>CS POORNIMA NATTERY SRINIVASAN (Ballot No. 11)</strong></span><span class="vote-appeal-pre">your preference</span> &rarr; Review &amp; Click <strong>Confirm</strong>.</p>
         </div>
         <div class="video-step-box">
           <h3>💻 2. Remote e-Voting (Eligible Voters)</h3>
-          <p>Open voting link from registered email &rarr; Enter Membership No. &rarr; Verify OTP sent to registered mobile &amp; email &rarr; Select Regional Council Election &rarr; Mark <strong>Preference &ldquo;1&rdquo;</strong> against <strong>CS POORNIMA NATTERY SRINIVASAN (Ballot No. 11)</strong> &rarr; Review &amp; Click <strong>Confirm</strong>.</p>
+          <p>Open voting link from registered email &rarr; Enter Membership No. &rarr; Verify OTP sent to registered mobile &amp; email &rarr; Select Regional &amp; Central Council Election &rarr; Mark <span class="vote-appeal-gated"><strong>Preference &ldquo;1&rdquo;</strong> against <strong>CS POORNIMA NATTERY SRINIVASAN (Ballot No. 11)</strong></span><span class="vote-appeal-pre">your preference</span> &rarr; Review &amp; Click <strong>Confirm</strong>.</p>
         </div>
       </div>
     </div>
@@ -827,7 +861,7 @@
 <section class="appeal-banner" aria-label="Campaign appeal and helpline">
   <div class="wrap appeal-inner">
     <span class="ballot big"><span class="n">11</span> BALLOT No. 11</span>
-    <h2>My Humble Request For <span>First Preference Vote</span> — Mark Numeral ‘1’ opposite <span>CS POORNIMA NATTERY SRINIVASAN</span></h2>
+    <h2 class="vote-appeal-gated">My Humble Request For <span>First Preference Vote</span> — Mark Numeral ‘1’ opposite <span>CS POORNIMA NATTERY SRINIVASAN</span></h2>
     <div class="appeal-actions">
       <a class="btn btn-gold" href="tel:+918148906831">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>
@@ -844,7 +878,7 @@
   <div class="wrap foot-row">
     <div>
       <strong style="color:#fff;font-family:var(--head)">CS POORNIMA NATTERY SRINIVASAN</strong> · <span style="color:var(--gold)">Ballot No. 11 · SIRC Election 2026</span><br>
-      <span>Campaign website for the 15th Regional Council Elections of the ICSI (SIRC). Not an official communication of the Institute.</span>
+      <span>Campaign website for the 15th Regional &amp; Central Council Elections of the ICSI (SIRC). Not an official communication of the Institute.</span>
     </div>
     <div class="foot-links">
       <a href="index.html">Main Campaign</a>
@@ -1050,20 +1084,44 @@
     return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(fallbackAddr || "");
   }
 
+  function isVoteAppealLive(){
+    return Date.now() >= Date.parse("2026-12-16T00:00:00+05:30");
+  }
+
   function waBoothUrl(opts){
+    var IC = {
+      ballot: "\u{1F5F3}\u{FE0F}",
+      member: "\u{1F464}",
+      type: "\u{1F4CB}",
+      booth: "\u{1F3DB}\u{FE0F}",
+      addr: "\u{1F4CD}",
+      cal: "\u{1F5D3}\u{FE0F}",
+      map: "\u{1F5FA}\u{FE0F}",
+      web: "\u{1F310}",
+      spark: "\u{2728}"
+    };
     var lines = [];
     if(opts.voterName){
-      lines.push("🗳️ *SIRC Election 2026 – My Polling Booth*");
-      lines.push("*Member:* " + opts.voterName + " (" + opts.mem + ")");
+      lines.push(IC.ballot + " *SIRC Election 2026 \u2013 My Polling Booth*");
+      lines.push("");
+      lines.push(IC.member + " *Member:* " + opts.voterName + " (" + opts.mem + ")");
+      if(opts.votingType) lines.push(IC.type + " *Voting Type:* " + opts.votingType);
     } else {
-      lines.push("🗳️ *SIRC Election 2026 – Polling Booth Details*");
+      lines.push(IC.ballot + " *SIRC Election 2026 \u2013 Polling Booth Details*");
+      lines.push("");
     }
-    lines.push("*Booth:* " + opts.boothLabel + (opts.city ? " (" + opts.city + ")" : ""));
-    if(opts.address) lines.push("*Address:* " + opts.address);
-    if(opts.date) lines.push("*Date & Timings:* " + opts.date + " | " + (opts.timing || "08:00 AM – 08:00 PM"));
-    if(opts.mapUrl) lines.push("📍 *Map Directions:* " + opts.mapUrl);
+    lines.push(IC.booth + " *Booth:* " + opts.boothLabel + (opts.city ? " (" + opts.city + ")" : ""));
+    if(opts.address) lines.push(IC.addr + " *Address:* " + opts.address);
+    if(opts.date) lines.push(IC.cal + " *Date & Timings:* " + opts.date + " | " + (opts.timing || "08:00 AM \u2013 08:00 PM"));
+    if(opts.mapUrl) lines.push(IC.map + " *Map:* " + opts.mapUrl);
     lines.push("");
-    lines.push("🙏 Vote 1st Preference (Mark '1') for *CS Poornima Nattery Srinivasan – Ballot No. 11* (SIRC Election 2026).");
+    lines.push(IC.web + " *More Details:* https://www.csnspoornima.in/");
+    if(isVoteAppealLive()){
+      lines.push("");
+      lines.push("Vote 1st Preference (Mark '1') for *CS Poornima Nattery Srinivasan \u2013 Ballot No. 11* (SIRC Election 2026).");
+    }
+    lines.push("");
+    lines.push(IC.spark + " *Vision:* _\"Empowering CS's to be Global thought leaders & Change Makers\"_");
     return "https://wa.me/?text=" + encodeURIComponent(lines.join("\n"));
   }
 
@@ -1078,40 +1136,60 @@
   backdrop.addEventListener("click", closeDrawer);
   $$("#drawer a").forEach(function(a){ a.addEventListener("click", closeDrawer); });
 
-  /* ---- 3-Tab Switcher & Hash Navigation ---- */
-  var tabBtns=$$(".tab-btn"), panels=$$(".panel");
-  function activateTab(tabName, shouldScroll){
-    tabBtns.forEach(function(b){
-      var on = b.getAttribute("data-tab") === tabName;
-      b.classList.toggle("active", on);
-      b.setAttribute("aria-selected", on ? "true" : "false");
-    });
+  /* ---- 3-Card Hub Menu Navigation & Hash Routing ---- */
+  var hubMenuView=$("#hubMenuView"), activeSubView=$("#activeSubView"), backToHubBtn=$("#backToHubBtn");
+  var hubCards=$$(".hub-card"), panels=$$(".panel");
+
+  function showHubMenu(){
+    if(hubMenuView) hubMenuView.style.display = "";
+    if(activeSubView) activeSubView.classList.remove("active");
+    panels.forEach(function(p){ p.classList.remove("active"); });
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
+
+  function activateTab(viewName, shouldScroll){
+    if(hubMenuView) hubMenuView.style.display = "none";
+    if(activeSubView) activeSubView.classList.add("active");
     panels.forEach(function(p){
-      p.classList.toggle("active", p.id === "panel-" + tabName);
+      p.classList.toggle("active", p.id === "panel-" + viewName);
     });
+    if(viewName === "find"){
+      setTimeout(function(){ try{ if(voterInput && findFormBox && findFormBox.style.display !== "none") voterInput.focus(); }catch(e){} }, 60);
+    } else if(viewName === "near"){
+      if(!lastNearRanked.length){
+        requestGpsLocation();
+      }
+    }
     if(shouldScroll){
-      var target = tabName === "booths" ? $("#booths") : $(".switcher-wrap");
-      if(target) setTimeout(function(){ target.scrollIntoView({behavior:"smooth", block:"start"}); }, 40);
+      var target = activeSubView || document.body;
+      setTimeout(function(){ target.scrollIntoView({behavior:"smooth", block:"start"}); }, 40);
     }
   }
-  tabBtns.forEach(function(b){
-    b.addEventListener("click", function(){
-      var t = b.getAttribute("data-tab");
-      activateTab(t, false);
-      if(t === "booths") history.replaceState(null, "", "#booths");
-      else if(t === "near") history.replaceState(null, "", "#near-me");
+
+  hubCards.forEach(function(card){
+    card.addEventListener("click", function(){
+      var v = card.getAttribute("data-view");
+      activateTab(v, false);
+      if(v === "booths") history.replaceState(null, "", "#booths");
+      else if(v === "near") history.replaceState(null, "", "#near-me");
       else history.replaceState(null, "", "#find");
     });
   });
+
+  if(backToHubBtn){
+    backToHubBtn.addEventListener("click", showHubMenu);
+  }
 
   function syncFromHash(){
     var h = (window.location.hash || "").toLowerCase();
     if(h === "#booths" || h === "#all"){
       activateTab("booths", true);
     } else if(h === "#near-me" || h === "#nearby"){
-      activateTab("near", true);
+      activateTab("near", false);
     } else if(h === "#find"){
       activateTab("find", false);
+    } else {
+      showHubMenu();
     }
   }
   window.addEventListener("hashchange", syncFromHash);
@@ -1157,31 +1235,31 @@
   }
 
   function formatDateLabel(rawDate, city){
-    if(rawDate && rawDate.indexOf("17")!==-1) return "Thu 17th & Fri 18th Dec 2026";
-    if(city==="CHENNAI" || city==="BENGALURU") return "Thu 17th & Fri 18th Dec 2026";
-    return "Fri 18th Dec 2026";
+    if(rawDate && rawDate.indexOf("17")!==-1) return "Thu & Fri, 17th & 18th Dec 2026";
+    if(city==="CHENNAI" || city==="BENGALURU") return "Thu & Fri, 17th & 18th Dec 2026";
+    return "Fri, 18th Dec 2026";
   }
 
   function renderVoterCard(idx){
     var r = PB.rows[idx];
     var name = r[0], mem = r[1], city = PB.cities[r[3]] || "";
-    var type = PB.types[r[4]] || "";
     var bRaw = PB.booths[r[5]] || {no:"", addr:""};
     var rawDate = PB.dates[r[6]] || "";
-    var rawTiming = PB.timings[r[7]] || "08:00 AM – 08:00 PM";
-    var timing = rawTiming.replace(/8\.00/g,"08:00").replace(/\s+to\s+/i," – ");
-    var serial = r[8] || "";
+    var rawTiming = PB.timings[r[7]] || "8:00 AM - 8:00 PM";
+    var timing = rawTiming.replace(/8\.00/g,"8:00").replace(/\s+to\s+/i," - ");
+    var serial = r[8] || "—";
 
     var isPhysical = bRaw.no && bRaw.no.toLowerCase() !== "online";
     var meta = isPhysical ? (BOOTH_MAP[bRaw.no.toUpperCase()] || null) : null;
-    var boothDisplay = isPhysical ? (meta ? meta.no : bRaw.no) : "Remote e-Voting";
+    var boothDisplay = isPhysical ? (meta ? meta.no : bRaw.no) : "EVOTE";
     var dateDisplay = formatDateLabel(rawDate, city);
-    var addrDisplay = isPhysical ? (meta ? meta.venue + ", " + meta.addr : bRaw.addr) : "Online Remote E-Voting (www.icsi.edu/election-2026)";
+    var addrDisplay = isPhysical ? (meta ? meta.venue + ", " + meta.addr : bRaw.addr) : "e-Voting";
     var mapUrl = isPhysical ? mapsDirUrl(meta, addrDisplay) : "";
     var waUrl = waBoothUrl({
       voterName: name,
       mem: mem,
-      boothLabel: isPhysical ? ("Booth " + boothDisplay) : "Remote e-Voting",
+      votingType: isPhysical ? "Physical Polling Booth" : "Remote e-Voting",
+      boothLabel: isPhysical ? ("Booth " + boothDisplay) : "EVOTE",
       city: city,
       address: addrDisplay,
       date: dateDisplay,
@@ -1189,45 +1267,45 @@
       mapUrl: mapUrl
     });
     var copyStr = [
-      "SIRC Election 2026 – Polling Booth Details",
-      "Name: " + name,
-      "Membership No.: " + mem + (serial ? " | Serial No.: " + serial : ""),
-      "Voting Type: " + (isPhysical ? "Physical Polling Booth" : "Remote e-Voting"),
-      "Booth: " + boothDisplay + (city ? " (" + city + ")" : ""),
-      "Address: " + addrDisplay,
-      "Date & Timings: " + dateDisplay + " | " + timing,
-      mapUrl ? "Map: " + mapUrl : ""
+      "SIRC Election 2026 – Your Polling Details",
+      "Dear CS " + name + ",",
+      "Membership No.: " + mem,
+      "Voter Serial No.: " + serial,
+      "Polling Booth No.: " + boothDisplay + (isPhysical && city ? " (" + city + ")" : ""),
+      "Polling Booth Address: " + addrDisplay,
+      "Polling Date and Time: " + dateDisplay + " | " + timing,
+      mapUrl ? "Map Directions: " + mapUrl : ""
     ].filter(Boolean).join("\n");
 
-    return '<article class="voter-card">' +
-      '<div class="voter-top">' +
-        '<div>' +
-          '<div class="voter-name">' + esc(name) + '</div>' +
-          '<div class="voter-meta">' +
-            '<span class="pill-mem">' + esc(mem) + '</span>' +
-            (serial ? '<span class="pill-serial">Serial No. ' + esc(serial) + '</span>' : '') +
-          '</div>' +
+    return '<article class="slip-wrap">' +
+      '<div class="slip-greeting">Dear CS ' + esc(name) + ',</div>' +
+      '<div class="slip-table">' +
+        '<div class="slip-head">Your polling details</div>' +
+        '<div class="slip-row odd">' +
+          '<div class="slip-k">Membership No.</div>' +
+          '<div class="slip-v">' + esc(mem) + '</div>' +
         '</div>' +
-        '<span class="vote-badge ' + (isPhysical ? 'physical' : 'evoting') + '">' +
-          (isPhysical ? '🏛️ Physical Polling Booth' : '💻 Remote e-Voting') +
-        '</span>' +
-      '</div>' +
-      '<div class="booth-highlight">' +
-        '<div class="booth-num-box"><small>' + (isPhysical ? 'Booth' : 'Mode') + '</small><span>' + esc(isPhysical ? boothDisplay : 'Online') + '</span></div>' +
-        '<div>' +
-          '<div class="booth-city-lbl">' + esc(city || 'SIRC Region') + '</div>' +
-          '<div class="booth-addr-txt">' + esc(addrDisplay) + '</div>' +
+        '<div class="slip-row even">' +
+          '<div class="slip-k">Voter Serial No.</div>' +
+          '<div class="slip-v">' + esc(serial) + '</div>' +
+        '</div>' +
+        '<div class="slip-row odd">' +
+          '<div class="slip-k">Polling Booth No.</div>' +
+          '<div class="slip-v booth-code">' + esc(boothDisplay) + '</div>' +
+        '</div>' +
+        '<div class="slip-row even">' +
+          '<div class="slip-k">Polling Booth Address</div>' +
+          '<div class="slip-v">' + esc(addrDisplay) + '</div>' +
+        '</div>' +
+        '<div class="slip-row odd">' +
+          '<div class="slip-k">Polling Date and Time</div>' +
+          '<div class="slip-v">' + esc(dateDisplay) + ' | ' + esc(timing) + '</div>' +
         '</div>' +
       '</div>' +
-      '<div class="detail-grid">' +
-        '<div class="detail-item"><div class="k">Polling Date &amp; Timings</div><div class="v">' + esc(dateDisplay) + ' | ' + esc(timing) + '</div></div>' +
-        '<div class="detail-item"><div class="k">Voting Category</div><div class="v">' + esc(type || (isPhysical ? 'Polling Booth' : 'Remote E-Voting')) + '</div></div>' +
-      '</div>' +
-      (isPhysical ? '<div class="sirc-rule-note">ℹ️ <span><strong>Important SIRC Rule:</strong> Members allotted Polling booths can vote from any booth in the SIRC region.</span></div>' : '') +
       '<div class="card-actions">' +
         (isPhysical
-          ? '<a class="btn btn-pink" href="' + esc(mapUrl) + '" target="_blank" rel="noopener">🗺️ Get Map Directions</a>'
-          : '<a class="btn btn-pink" href="https://www.icsi.edu/election-2026" target="_blank" rel="noopener">🔗 Visit ICSI e-Voting</a>') +
+          ? '<a class="btn btn-pink" href="' + esc(mapUrl) + '" target="_blank" rel="noopener">🧭 Map Directions</a>'
+          : '') +
         '<a class="btn btn-wa" href="' + esc(waUrl) + '" target="_blank" rel="noopener">💬 Share on WhatsApp</a>' +
         '<button type="button" class="btn btn-outline js-copy-card" data-copy="' + esc(copyStr) + '">📋 Copy Details</button>' +
       '</div>' +
@@ -1283,22 +1361,10 @@
     }
   });
 
-  /* ---- TAB 2: Booths Near Me (Haversine + GPS + Compact Dropdown + Auto-Hide Selector) ---- */
-  var gpsBtn=$("#gpsBtn"), gpsSpinner=$("#gpsSpinner"), gpsResult=$("#gpsResult");
-  var nearSelectorCard=$("#nearSelectorCard"), nearCitySelect=$("#nearCitySelect");
-  var NEAR_CITY_COORDS = [
-    { label:"Coimbatore", lat:11.0168, lng:76.9558 },
-    { label:"Erode / Salem", lat:11.3410, lng:77.7172 },
-    { label:"Chennai", lat:13.0827, lng:80.2707 },
-    { label:"Bengaluru", lat:12.9716, lng:77.5946 },
-    { label:"Hyderabad", lat:17.3850, lng:78.4867 },
-    { label:"Kochi", lat:9.9312, lng:76.2673 },
-    { label:"Thiruvananthapuram", lat:8.5241, lng:76.9366 },
-    { label:"Thrissur", lat:10.5276, lng:76.2144 },
-    { label:"Visakhapatnam", lat:17.6868, lng:83.2185 },
-    { label:"Kanchipuram", lat:12.8342, lng:79.7036 }
-  ];
-  var lastNearState = null;
+  /* ---- TAB 2: Booths Near Me (GPS-Only Trigger -> Featured Map Card + Top 3 Others + Check Again) ---- */
+  var gpsBtn=$("#gpsBtn"), gpsSpinner=$("#gpsSpinner"), gpsResult=$("#gpsResult"), nearSelectorCard=$("#nearSelectorCard");
+  var lastNearRanked = [];
+  var activeNearBoothNo = null;
 
   function haversineKm(lat1, lon1, lat2, lon2){
     var R = 6371, toRad = Math.PI / 180;
@@ -1310,119 +1376,75 @@
     return R * 2 * Math.asin(Math.min(1, Math.sqrt(a)));
   }
 
-  function formatDistKm(km){
-    return "~" + km.toFixed(1) + " km away";
+  function formatNearDateStrip(b){
+    if(b.city === "Chennai" || b.city === "Bengaluru"){
+      return "17 & 18 Dec 2026 · 8:00 AM — 8:00 PM";
+    }
+    return "18 Dec 2026 · 8:00 AM — 8:00 PM";
   }
 
-  function buildBoothCardHtml(b, distanceKm){
-    var distTxt = formatDistKm(distanceKm);
-    var mapUrl = mapsDirUrl(b, b.venue + ", " + b.addr);
+  function renderNearView(){
+    if(!lastNearRanked.length) return;
+    if(nearSelectorCard) nearSelectorCard.style.display = "none";
+
+    var featuredItem = lastNearRanked[0];
+    if(activeNearBoothNo){
+      for(var i=0; i<lastNearRanked.length; i++){
+        if(lastNearRanked[i].booth.no === activeNearBoothNo){
+          featuredItem = lastNearRanked[i];
+          break;
+        }
+      }
+    }
+    var b = featuredItem.booth;
+    var isClosest = (featuredItem.booth.no === lastNearRanked[0].booth.no);
+    var distStr = featuredItem.distanceKm.toFixed(1);
+    var mapEmbedUrl = "https://maps.google.com/maps?q=" + encodeURIComponent(b.lat + "," + b.lng) + "&z=15&output=embed";
+    var dirUrl = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(b.lat + "," + b.lng);
     var waUrl = waBoothUrl({
-      boothLabel: "Booth " + b.no,
+      boothLabel: "Booth " + b.no + " (" + distStr + " km away)",
       city: b.city,
       address: b.venue + ", " + b.addr,
       date: b.dates,
       timing: b.timings,
-      mapUrl: mapUrl
+      mapUrl: dirUrl
     });
-    return '<article class="booth-card">' +
-      '<div>' +
-        '<div class="booth-card-top">' +
-          '<span class="booth-pill">Booth ' + esc(b.no) + ' · ' + esc(b.city) + '</span>' +
-          '<span class="dist-badge">📍 ' + esc(distTxt) + '</span>' +
+
+    var featuredHtml =
+      '<article class="near-featured-card">' +
+        '<div class="near-metric-row">' +
+          '<span class="near-metric-num">' + esc(distStr) + '</span>' +
+          '<span class="near-metric-sub">km away · ' + (isClosest ? 'nearest booth' : 'selected booth') + '</span>' +
         '</div>' +
-        '<div class="booth-venue" style="margin-top:.55rem">' + esc(b.venue) + '</div>' +
-        '<div class="booth-address" style="margin-top:.25rem">' + esc(b.addr) + '</div>' +
-        '<div style="margin-top:.45rem;font-size:.78rem;font-weight:700;color:var(--maroon-deep)">🗓️ ' + esc(b.dates) + ' · ' + esc(b.timings) + '</div>' +
+        '<div class="near-title-row">' +
+          '<span class="near-booth-badge">Booth ' + esc(b.no) + '</span>' +
+          '<div class="near-venue-title">' + esc(b.venue) + '</div>' +
+        '</div>' +
+        '<div class="near-addr">' + esc(b.addr) + '</div>' +
+        '<div class="near-date-strip">📅 ' + esc(formatNearDateStrip(b)) + '</div>' +
+        '<iframe class="near-map-frame" src="' + esc(mapEmbedUrl) + '" title="Map of Booth ' + esc(b.no) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>' +
+        '<div class="near-actions-2col">' +
+          '<a class="btn-dir-maroon" href="' + esc(dirUrl) + '" target="_blank" rel="noopener">🧭 Directions</a>' +
+          '<a class="btn-wa-rect" href="' + esc(waUrl) + '" target="_blank" rel="noopener">💬 WhatsApp</a>' +
+        '</div>' +
+      '</article>';
+
+    var otherItems = lastNearRanked.filter(function(item){ return item.booth.no !== b.no; }).slice(0, 3);
+    var othersRows = otherItems.map(function(item){
+      return '<button type="button" class="near-other-row js-select-other-booth" data-booth-no="' + esc(item.booth.no) + '">' +
+        '<span class="near-other-left"><strong>' + esc(item.booth.code) + '</strong> · ' + esc(item.booth.venue) + '</span>' +
+        '<span class="near-other-dist">' + esc(item.distanceKm.toFixed(1)) + ' km</span>' +
+      '</button>';
+    }).join("");
+
+    var othersHtml =
+      '<div class="near-others-card">' +
+        '<h3>Other booths close to you</h3>' +
+        othersRows +
       '</div>' +
-      '<div class="booth-card-actions">' +
-        '<a class="btn btn-pink" href="' + esc(mapUrl) + '" target="_blank" rel="noopener">🗺️ Get Map Directions</a>' +
-        '<a class="btn btn-wa" href="' + esc(waUrl) + '" target="_blank" rel="noopener">💬 Share on WhatsApp</a>' +
-      '</div>' +
-    '</article>';
-  }
+      '<button type="button" class="btn-check-again js-check-again">↻ Check again</button>';
 
-  function renderRankedBooths(uLat, uLng, mode, cityLabel, accuracyMeters, showAll){
-    lastNearState = { uLat:uLat, uLng:uLng, mode:mode, cityLabel:cityLabel, accuracyMeters:accuracyMeters, showAll:!!showAll };
-    if(nearSelectorCard) nearSelectorCard.style.display = "none";
-
-    var boothsWithDistance = BOOTHS_18.map(function(b){
-      return {
-        booth: b,
-        distanceKm: haversineKm(Number(uLat), Number(uLng), Number(b.lat), Number(b.lng))
-      };
-    });
-    boothsWithDistance.sort(function(a, b){ return a.distanceKm - b.distanceKm; });
-
-    var closest = boothsWithDistance[0];
-    var rest = boothsWithDistance.slice(1);
-    var within150 = boothsWithDistance.filter(function(item){ return item.distanceKm <= 150; });
-    var visibleRest = showAll
-      ? rest
-      : (within150.length > 0 ? within150.slice(1) : rest.slice(0, 2));
-
-    var statusText = "";
-    if(mode === "city" && cityLabel){
-      statusText = "Near: " + cityLabel;
-    } else {
-      var accTxt = "";
-      if(typeof accuracyMeters === "number" && !isNaN(accuracyMeters)){
-        accTxt = " (±" + (accuracyMeters >= 1000 ? (accuracyMeters/1000).toFixed(1) + " km" : Math.round(accuracyMeters) + " m") + ")";
-      }
-      statusText = "GPS: " + Number(uLat).toFixed(4) + "° N, " + Number(uLng).toFixed(4) + "° E" + accTxt;
-    }
-
-    var statusHtml = '<div class="active-loc-bar">' +
-      '<div class="active-loc-left"><span class="loc-dot" aria-hidden="true"></span><span>' + esc(statusText) + '</span></div>' +
-      '<div class="active-loc-actions">' +
-        '<button type="button" class="btn-change-loc js-change-loc">Change Location</button>' +
-        '<button type="button" class="btn-refresh-ic js-refresh-gps" title="Refresh GPS location" aria-label="Refresh GPS location">↻</button>' +
-      '</div>' +
-    '</div>';
-
-    var cb = closest.booth;
-    var cMapUrl = mapsDirUrl(cb, cb.venue + ", " + cb.addr);
-    var cWaUrl = waBoothUrl({
-      boothLabel: "Booth " + cb.no,
-      city: cb.city,
-      address: cb.venue + ", " + cb.addr,
-      date: cb.dates,
-      timing: cb.timings,
-      mapUrl: cMapUrl
-    });
-
-    var featuredHtml = '<article class="nearest-featured">' +
-      '<div class="nearest-featured-kicker">Nearest Booth to Your Location</div>' +
-      '<div class="booth-card-top" style="margin-bottom:.6rem">' +
-        '<span class="booth-pill" style="font-size:.88rem;padding:.35rem .85rem">Booth ' + esc(cb.no) + ' · ' + esc(cb.city) + '</span>' +
-        '<span class="nearest-green-badge">NEAREST BOOTH • ' + esc(formatDistKm(closest.distanceKm)) + '</span>' +
-      '</div>' +
-      '<div class="booth-venue" style="font-size:1.05rem">' + esc(cb.venue) + '</div>' +
-      '<div class="booth-address" style="margin-top:.3rem">' + esc(cb.addr) + '</div>' +
-      '<div style="margin-top:.55rem;font-size:.82rem;font-weight:700;color:var(--maroon-deep)">🗓️ ' + esc(cb.dates) + ' · ' + esc(cb.timings) + '</div>' +
-      '<div class="booth-card-actions" style="margin-top:.9rem">' +
-        '<a class="btn btn-pink" href="' + esc(cMapUrl) + '" target="_blank" rel="noopener">🗺️ Get Map Directions</a>' +
-        '<a class="btn btn-wa" href="' + esc(cWaUrl) + '" target="_blank" rel="noopener">💬 Share on WhatsApp</a>' +
-      '</div>' +
-    '</article>';
-
-    var restHtml = "";
-    if(visibleRest.length > 0){
-      var label = showAll
-        ? "All Remaining SIRC Polling Booths"
-        : (within150.length > 0 ? "Other Nearby Booths (Within 150 km)" : "Next Closest SIRC Booths (Top 3)");
-      restHtml = '<div class="near-subhead">' + esc(label) + '</div><div class="near-grid">' +
-        visibleRest.map(function(item){ return buildBoothCardHtml(item.booth, item.distanceKm); }).join("") +
-      '</div>';
-    }
-
-    var toggleHtml = '<div class="near-toggle-wrap">' +
-      '<button type="button" class="btn btn-outline js-toggle-all-near">' +
-        (showAll ? 'Show Only Nearest Booths' : 'Show All 18 SIRC Booths') +
-      '</button>' +
-    '</div>';
-
-    gpsResult.innerHTML = statusHtml + featuredHtml + restHtml + toggleHtml;
+    gpsResult.innerHTML = featuredHtml + othersHtml;
   }
 
   function renderGpsFallback(reason){
@@ -1430,7 +1452,7 @@
     gpsResult.innerHTML =
       '<div class="gps-fallback">' +
         '<h3>Location access unavailable</h3>' +
-        '<p>' + esc(reason) + ' Please choose your city or district from the dropdown above, or browse all 18 booths.</p>' +
+        '<p>' + esc(reason) + ' Please allow GPS access or browse all 18 SIRC polling booths.</p>' +
         '<button type="button" class="btn btn-maroon js-go-all">🏛️ Browse All 18 Booths</button>' +
       '</div>';
   }
@@ -1440,12 +1462,20 @@
       renderGpsFallback("Your browser does not support GPS geolocation.");
       return;
     }
-    if(nearCitySelect) nearCitySelect.value = "";
     gpsSpinner.classList.add("show");
     gpsResult.innerHTML="";
     navigator.geolocation.getCurrentPosition(function(pos){
       gpsSpinner.classList.remove("show");
-      renderRankedBooths(pos.coords.latitude, pos.coords.longitude, "gps", "", pos.coords.accuracy, false);
+      var uLat = Number(pos.coords.latitude), uLng = Number(pos.coords.longitude);
+      lastNearRanked = BOOTHS_18.map(function(b){
+        return {
+          booth: b,
+          distanceKm: haversineKm(uLat, uLng, Number(b.lat), Number(b.lng))
+        };
+      });
+      lastNearRanked.sort(function(a, b){ return a.distanceKm - b.distanceKm; });
+      activeNearBoothNo = lastNearRanked[0].booth.no;
+      renderNearView();
     }, function(err){
       gpsSpinner.classList.remove("show");
       var msg = err && err.code === 1
@@ -1457,31 +1487,18 @@
 
   gpsBtn.addEventListener("click", requestGpsLocation);
 
-  if(nearCitySelect){
-    nearCitySelect.addEventListener("change", function(){
-      var label = nearCitySelect.value;
-      if(!label) return;
-      var found = NEAR_CITY_COORDS.filter(function(c){ return c.label === label; })[0];
-      if(!found) return;
-      gpsSpinner.classList.remove("show");
-      renderRankedBooths(found.lat, found.lng, "city", found.label, null, false);
-    });
-  }
-
   gpsResult.addEventListener("click", function(e){
-    var changeBtn = e.target.closest ? e.target.closest(".js-change-loc") : null;
-    if(changeBtn){
-      if(nearSelectorCard) nearSelectorCard.style.display = "";
-      if(nearCitySelect) nearCitySelect.value = "";
+    var rowBtn = e.target.closest ? e.target.closest(".js-select-other-booth") : null;
+    if(rowBtn){
+      activeNearBoothNo = rowBtn.getAttribute("data-booth-no");
+      renderNearView();
+      try{ gpsResult.scrollIntoView({ behavior:"smooth", block:"nearest" }); }catch(err){}
       return;
     }
 
-    var refreshBtn = e.target.closest ? e.target.closest(".js-refresh-gps") : null;
-    if(refreshBtn){ requestGpsLocation(); return; }
-
-    var toggleBtn = e.target.closest ? e.target.closest(".js-toggle-all-near") : null;
-    if(toggleBtn && lastNearState){
-      renderRankedBooths(lastNearState.uLat, lastNearState.uLng, lastNearState.mode, lastNearState.cityLabel, lastNearState.accuracyMeters, !lastNearState.showAll);
+    var checkAgainBtn = e.target.closest ? e.target.closest(".js-check-again") : null;
+    if(checkAgainBtn){
+      requestGpsLocation();
       return;
     }
 
