@@ -1,0 +1,1566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Find Polling Booth · CS POORNIMA NATTERY SRINIVASAN · Ballot No. 11 · SIRC Election 2026</title>
+<meta name="description" content="Find your allotted ICSI SIRC 2026 polling booth, locate nearest booths via GPS, or browse all 18 SIRC polling booths across South India. Vote 1st Preference for CS Poornima Nattery Srinivasan — Ballot No. 11." />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="apple-touch-icon" href="candidate-head.webp" />
+<meta name="theme-color" content="#4A1426" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --maroon:#4A1426;
+    --maroon-deep:#3D0F1E;
+    --pink:#E91E8C;
+    --pink-deep:#C81D77;
+    --gold:#F7C631;
+    --gold-deep:#E5A922;
+    --cream:#FDF7E2;
+    --cream-2:#FAF3DC;
+    --white:#FFFFFF;
+    --charcoal:#222222;
+    --muted:#5b5b5b;
+    --line:#ece0c4;
+    --wa:#25D366;
+    --wa-deep:#1da851;
+    --teal:#0D7C96;
+    --head:"Poppins",system-ui,sans-serif;
+    --body:"Inter",system-ui,sans-serif;
+    --maxw:1160px;
+    --shadow:0 10px 30px rgba(61,15,30,.10);
+    --shadow-lg:0 20px 48px rgba(61,15,30,.18);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; overflow-x:hidden}
+  body{
+    margin:0;
+    font-family:var(--body);
+    color:var(--charcoal);
+    background:var(--cream);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:var(--head); color:var(--maroon); margin:0; line-height:1.2; font-weight:800}
+  a{color:inherit; text-decoration:none}
+  button{font-family:inherit}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 16px}
+  @media(min-width:640px){ .wrap{padding:0 24px} }
+
+  /* Ballot badge */
+  .ballot{
+    display:inline-flex; align-items:center; gap:.5rem;
+    background:var(--pink); color:#fff;
+    font-family:var(--head); font-weight:800; letter-spacing:.04em;
+    padding:.45rem 1rem; border-radius:999px;
+    box-shadow:0 8px 20px rgba(233,30,140,.35);
+    text-transform:uppercase; font-size:.86rem;
+  }
+  .ballot .n{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; border-radius:50%;
+    background:#fff; color:var(--pink); font-size:.98rem; line-height:1;
+  }
+  .ballot.big{font-size:1rem; padding:.55rem 1.2rem}
+  .ballot.big .n{width:32px; height:32px; font-size:1.15rem}
+
+  /* Buttons (min 44px touch target) */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.48rem;
+    font-family:var(--head); font-weight:700; font-size:.9rem;
+    cursor:pointer; padding:.7rem 1.25rem; border-radius:999px;
+    border:2px solid transparent; transition:transform .18s, box-shadow .18s, background .18s;
+    min-height:46px; white-space:nowrap; text-align:center;
+  }
+  .btn svg{width:18px; height:18px; flex:none}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .btn-pink{background:linear-gradient(135deg,var(--pink),var(--pink-deep)); color:#fff; box-shadow:0 6px 18px rgba(200,29,119,.28)}
+  .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-deep)); color:var(--maroon-deep); box-shadow:0 6px 18px rgba(229,169,34,.28)}
+  .btn-maroon{background:var(--maroon); color:#fff}
+  .btn-wa{background:var(--wa); color:#fff; box-shadow:0 6px 16px rgba(37,211,102,.25)}
+  .btn-wa:hover{background:var(--wa-deep)}
+  .btn-outline{background:#fff; color:var(--maroon); border-color:#decba0}
+  .btn-outline:hover{border-color:var(--maroon); background:var(--cream-2)}
+  .btn-ghost{background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.35)}
+  .btn-ghost:hover{background:rgba(255,255,255,.2)}
+
+  /* Top Announcement Ribbon */
+  .ribbon{
+    background:var(--maroon-deep); color:var(--gold);
+    text-align:center; font-size:.76rem; font-weight:600;
+    padding:.48rem 14px; letter-spacing:.03em; font-family:var(--head);
+  }
+
+  /* Sticky Header */
+  header.nav{
+    position:sticky; top:0; z-index:60;
+    background:rgba(74,20,38,.96); backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(247,198,49,.25);
+    transition:box-shadow .25s;
+  }
+  header.nav.scrolled{box-shadow:0 6px 24px rgba(61,15,30,.35)}
+  .nav-inner{
+    max-width:1240px; margin:0 auto; padding:.55rem 16px;
+    display:flex; align-items:center; justify-content:space-between; gap:.75rem;
+  }
+  @media(min-width:640px){ .nav-inner{padding:.55rem 24px} }
+  .brand{display:flex; flex-direction:column; line-height:1.15; min-width:0}
+  .brand b{
+    font-family:var(--head); font-weight:800; font-size:.88rem; color:#fff;
+    letter-spacing:.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  @media(min-width:480px){ .brand b{font-size:.98rem} }
+  .brand span{font-size:.6rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--gold)}
+
+  .nav-links{display:none; align-items:center; gap:.15rem}
+  @media(min-width:1060px){ .nav-links{display:flex} }
+  .nav-links a:not(.btn){
+    font-family:var(--head); font-size:.83rem; font-weight:600; color:#f3e3e9;
+    padding:.52rem .65rem; border-radius:9px; transition:.2s; white-space:nowrap;
+  }
+  .nav-links a:not(.btn):hover{background:rgba(247,198,49,.14); color:var(--gold)}
+  .nav-active{
+    display:inline-flex; align-items:center; gap:.4rem;
+    height:40px; margin-left:.25rem; padding:0 .9rem;
+    border-radius:999px; background:var(--gold); color:var(--maroon-deep) !important;
+    font-family:var(--head); font-weight:800; font-size:.8rem; white-space:nowrap;
+    box-shadow:0 4px 12px rgba(247,198,49,.3);
+  }
+  .nav-active svg{width:16px; height:16px; flex:none}
+  .nav-cta{margin-left:.35rem; min-height:40px; padding:.5rem 1rem; font-size:.82rem}
+
+  .hamburger{
+    display:inline-flex; width:44px; height:44px; border:none; border-radius:11px;
+    background:var(--pink); color:#fff; cursor:pointer; align-items:center; justify-content:center; flex:none;
+  }
+  @media(min-width:1060px){ .hamburger{display:none} }
+  .hamburger svg{width:22px; height:22px}
+
+  /* Mobile Drawer */
+  .backdrop{position:fixed; inset:0; background:rgba(61,15,30,.55); backdrop-filter:blur(3px); opacity:0; pointer-events:none; transition:.25s; z-index:70}
+  .backdrop.open{opacity:1; pointer-events:auto}
+  .drawer{
+    position:fixed; top:0; right:0; height:100%; width:84%; max-width:320px;
+    background:var(--maroon); box-shadow:-20px 0 60px rgba(0,0,0,.35);
+    transform:translateX(100%); transition:transform .25s; z-index:80;
+    display:flex; flex-direction:column;
+  }
+  .drawer.open{transform:translateX(0)}
+  .drawer-top{display:flex; align-items:center; justify-content:space-between; padding:1rem 1.2rem; border-bottom:1px solid rgba(247,198,49,.25)}
+  .drawer-top b{font-family:var(--head); color:var(--gold)}
+  .drawer-close{width:44px; height:44px; border:none; border-radius:10px; background:rgba(255,255,255,.1); color:#fff; cursor:pointer; display:inline-flex; align-items:center; justify-content:center}
+  .drawer nav{display:flex; flex-direction:column; padding:1rem; gap:.2rem; overflow-y:auto}
+  .drawer nav a:not(.btn){font-family:var(--head); padding:.85rem 1rem; border-radius:12px; font-weight:600; color:#f3e3e9; min-height:44px; display:flex; align-items:center}
+  .drawer nav a:not(.btn):hover, .drawer nav a.active{background:rgba(247,198,49,.16); color:var(--gold)}
+  .drawer nav a.btn{margin-top:.75rem}
+
+  /* Page Hero */
+  .page-hero{
+    position:relative; background:linear-gradient(145deg, var(--maroon) 0%, var(--maroon-deep) 100%);
+    color:#fff; padding:1.4rem 0 3.2rem; overflow:hidden;
+  }
+  .page-hero::before{
+    content:""; position:absolute; width:540px; height:540px; border-radius:50%;
+    border:2px solid rgba(247,198,49,.12); right:-180px; top:-240px; pointer-events:none;
+    box-shadow:0 0 0 50px rgba(247,198,49,.04), 0 0 0 110px rgba(233,30,140,.05);
+  }
+  .hero-bar{
+    position:relative; z-index:1;
+    display:grid; grid-template-columns:1fr auto 1fr; align-items:center; row-gap:1.1rem; column-gap:.5rem;
+  }
+  .back-link{
+    grid-column:1; grid-row:1; justify-self:start;
+    display:inline-flex; align-items:center; gap:.35rem;
+    font-family:var(--head); font-size:.78rem; font-weight:600;
+    color:#F7C631; background:rgba(61,15,30,.45);
+    border:1px solid rgba(247,198,49,.45); border-radius:999px;
+    padding:.45rem .85rem; min-height:44px; white-space:nowrap; transition:.18s;
+  }
+  .back-link:hover{background:rgba(247,198,49,.18)}
+  .hero-center{display:contents}
+  .hero-avatar{
+    grid-column:2; grid-row:1; justify-self:center;
+    width:54px; height:54px; border-radius:50%; object-fit:cover; object-position:top;
+    background:var(--cream); border:2.5px solid #F7C631;
+    box-shadow:0 8px 20px rgba(0,0,0,.35); flex:none;
+  }
+  .hero-ballot{
+    grid-column:3; grid-row:1; justify-self:end;
+    background:#C81D77; font-size:.74rem; padding:.38rem .75rem; white-space:nowrap;
+  }
+  .hero-ballot .n{width:22px; height:22px; font-size:.86rem; color:#C81D77}
+  .hero-copy{
+    grid-column:1 / -1; grid-row:2; text-align:center;
+    max-width:40rem; margin:0 auto;
+  }
+  .hero-eyebrow{
+    font-family:var(--head); font-size:11px; font-weight:700; letter-spacing:1.5px;
+    text-transform:uppercase; color:#F7C631; margin-bottom:.35rem;
+  }
+  .hero-copy h1{color:#FFFFFF; font-size:20px; font-weight:800; margin-bottom:.35rem}
+  .hero-copy p{margin:0; color:#F3E8D2; font-size:14px; line-height:1.45}
+
+  @media(min-width:640px){
+    .page-hero{padding:1.75rem 0 3.4rem}
+    .hero-bar{display:flex; align-items:center; justify-content:space-between; gap:1.5rem}
+    .back-link{font-size:.82rem; padding:.45rem 1rem}
+    .hero-center{
+      display:flex; align-items:center; justify-content:center; gap:1rem;
+      flex:1; min-width:0;
+    }
+    .hero-avatar{width:64px; height:64px}
+    .hero-copy{text-align:left; margin:0; max-width:34rem}
+    .hero-copy h1{font-size:26px}
+    .hero-ballot{font-size:.86rem; padding:.45rem 1rem}
+    .hero-ballot .n{width:26px; height:26px; font-size:.98rem}
+  }
+
+  /* 3-Mode Switcher */
+  .switcher-wrap{
+    position:relative; z-index:10; margin-top:-1.65rem; margin-bottom:1.85rem;
+  }
+  .tabs{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:6px;
+    background:#fff; padding:6px; border-radius:16px;
+    box-shadow:var(--shadow-lg); border:1px solid var(--line);
+  }
+  .tab-btn{
+    display:flex; align-items:center; justify-content:center; gap:.4rem;
+    min-height:44px; padding:10px 6px; border-radius:11px; border:1px solid transparent;
+    background:transparent; color:var(--maroon); font-family:var(--head); font-weight:700; font-size:12.5px;
+    line-height:1.2; cursor:pointer; transition:all .18s; text-align:center;
+  }
+  @media(min-width:480px){
+    .tabs{border-radius:20px}
+    .tab-btn{min-height:48px; padding:.75rem 1rem; font-size:.92rem; border-radius:13px}
+  }
+  .tab-btn:hover{background:var(--cream-2)}
+  .tab-btn.active{
+    background:linear-gradient(135deg, var(--pink), var(--pink-deep));
+    color:#fff; box-shadow:0 6px 18px rgba(200,29,119,.3);
+  }
+
+  /* Panels */
+  .panel{display:none; padding-bottom:2.4rem}
+  .panel.active{display:block; animation:fadeIn .2s ease}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+
+  .card{
+    background:#fff; border-radius:18px; border:1px solid var(--line);
+    box-shadow:var(--shadow); padding:1.4rem;
+  }
+  @media(min-width:640px){ .card{padding:1.85rem} }
+
+  /* Tab 1: Search Box */
+  .search-head{margin-bottom:1.1rem}
+  .search-head h2{font-size:1.25rem; margin-bottom:.3rem}
+  .search-head p{margin:0; color:var(--muted); font-size:.92rem}
+  .search-form{display:flex; flex-direction:column; gap:.75rem}
+  @media(min-width:600px){ .search-form{flex-direction:row; align-items:stretch} }
+  .input-wrap{position:relative; flex:1; display:flex; align-items:center}
+  .input-wrap svg.ic-left{position:absolute; left:15px; width:19px; height:19px; color:var(--muted); pointer-events:none}
+  .search-input{
+    width:100%; min-height:50px; padding:.75rem 42px .75rem 44px;
+    border:2px solid #e1d0a8; border-radius:14px; background:var(--cream);
+    font-family:var(--body); font-size:1rem; font-weight:500; color:var(--charcoal);
+    transition:border-color .18s, background .18s;
+  }
+  .search-input:focus{outline:none; border-color:var(--pink); background:#fff}
+  .clear-btn{
+    position:absolute; right:8px; width:36px; height:36px; border:none; border-radius:50%;
+    background:rgba(74,20,38,.08); color:var(--maroon); cursor:pointer;
+    display:none; align-items:center; justify-content:center; font-size:1.1rem; font-weight:700;
+  }
+  .clear-btn.show{display:inline-flex}
+  .search-hint{margin:.7rem 0 0; font-size:12px; color:var(--muted)}
+  .search-status{
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.6rem;
+    margin:1.15rem 0 .85rem; padding:.65rem 1rem;
+    background:var(--cream-2); border-radius:12px; border:1px solid var(--line);
+    font-family:var(--head); font-size:.85rem; font-weight:700; color:var(--maroon);
+  }
+
+  /* Voter Result Card */
+  .voter-card{
+    background:#fff; border:2px solid var(--line); border-radius:18px;
+    padding:1.25rem; margin-bottom:1rem; box-shadow:var(--shadow);
+  }
+  .voter-top{
+    display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:.75rem;
+    padding-bottom:.9rem; border-bottom:1px dashed #e2d1a8; margin-bottom:.9rem;
+  }
+  .voter-name{font-family:var(--head); font-weight:800; font-size:1.18rem; color:var(--maroon)}
+  .voter-meta{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.35rem; font-size:.84rem; font-weight:700}
+  .pill-mem{background:var(--cream-2); color:var(--maroon); padding:.24rem .65rem; border-radius:999px; border:1px solid #e2d1a8}
+  .pill-serial{background:#f3edf0; color:var(--maroon-deep); padding:.24rem .65rem; border-radius:999px}
+  .vote-badge{
+    display:inline-flex; align-items:center; gap:.35rem;
+    padding:.38rem .85rem; border-radius:999px; font-family:var(--head); font-weight:800; font-size:.78rem;
+    text-transform:uppercase; letter-spacing:.04em;
+  }
+  .vote-badge.physical{background:#ffe8f4; color:var(--pink-deep); border:1px solid #f7b7d8}
+  .vote-badge.evoting{background:#e3f4f8; color:var(--teal); border:1px solid #b5dfe9}
+
+  .booth-highlight{
+    display:grid; grid-template-columns:auto 1fr; gap:.9rem; align-items:center;
+    background:linear-gradient(135deg, var(--cream) 0%, var(--cream-2) 100%);
+    border:1.5px solid #e8d49e; border-radius:14px; padding:.95rem 1rem; margin-bottom:.95rem;
+  }
+  .booth-num-box{
+    min-width:74px; padding:.55rem .75rem; border-radius:12px;
+    background:var(--maroon); color:var(--gold); text-align:center;
+    font-family:var(--head); font-weight:800; line-height:1.1;
+  }
+  .booth-num-box small{display:block; font-size:.64rem; letter-spacing:.1em; text-transform:uppercase; color:#f4dde4; margin-bottom:2px}
+  .booth-num-box span{font-size:1.25rem}
+  .booth-city-lbl{font-family:var(--head); font-weight:800; font-size:1rem; color:var(--maroon)}
+  .booth-addr-txt{font-size:.88rem; color:var(--charcoal); margin-top:.2rem}
+
+  .detail-grid{display:grid; grid-template-columns:1fr; gap:.55rem; margin-bottom:1rem}
+  @media(min-width:600px){ .detail-grid{grid-template-columns:1fr 1fr} }
+  .detail-item{background:#fcfaf3; border:1px solid #efe4c8; border-radius:11px; padding:.65rem .85rem}
+  .detail-item .k{font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; font-weight:700; color:var(--muted)}
+  .detail-item .v{font-size:.9rem; font-weight:600; color:var(--maroon-deep); margin-top:.15rem}
+
+  .sirc-rule-note{
+    display:flex; align-items:flex-start; gap:.55rem;
+    background:#fff8db; border-left:4px solid var(--gold-deep);
+    border-radius:10px; padding:.7rem .9rem; font-size:.84rem; font-weight:600; color:var(--maroon-deep);
+    margin-bottom:1rem;
+  }
+  .card-actions{display:flex; flex-wrap:wrap; gap:.6rem}
+  .card-actions .btn{flex:1 1 160px; font-size:.86rem; padding:.65rem 1rem}
+
+  .empty-state{
+    text-align:center; padding:1.6rem 1rem;
+    background:var(--cream-2); border:1px dashed #d9c38e; border-radius:16px;
+  }
+  .empty-state h3{font-size:1.08rem; margin-bottom:.4rem}
+  .empty-state p{margin:0 auto .9rem; max-width:34rem; font-size:.9rem; color:var(--muted)}
+
+  /* Tab 2: Near Me */
+  .gps-banner{
+    display:flex; flex-direction:column; align-items:center; text-align:center; gap:.85rem;
+    background:linear-gradient(135deg, #fff 0%, var(--cream-2) 100%);
+    border:1.5px solid #e6d3a3; border-radius:18px; padding:1.5rem 1.2rem; margin-bottom:1.25rem;
+  }
+  .gps-banner h2{font-size:1.25rem}
+  .gps-banner p{margin:0; color:var(--muted); max-width:36rem; font-size:.92rem}
+  .spinner-box{
+    display:none; align-items:center; justify-content:center; gap:.75rem;
+    padding:1.4rem; background:#fff; border-radius:16px; border:1px solid var(--line);
+    font-family:var(--head); font-weight:700; color:var(--maroon); margin-bottom:1rem;
+  }
+  .spinner-box.show{display:flex}
+  .spinner{
+    width:24px; height:24px; border-radius:50%;
+    border:3px solid #eadab2; border-top-color:var(--pink);
+    animation:spin .8s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .gps-fallback{
+    background:#fff; border:1.5px solid #f0c2d8; border-radius:16px; padding:1.3rem;
+    margin-bottom:1rem;
+  }
+  .gps-fallback h3{font-size:1.05rem; color:var(--maroon); margin-bottom:.35rem}
+  .gps-fallback p{margin:0 0 .9rem; font-size:.9rem; color:var(--muted)}
+  .quick-cities{display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1rem}
+
+  .near-grid{display:grid; grid-template-columns:1fr; gap:.9rem}
+  @media(min-width:760px){ .near-grid{grid-template-columns:repeat(2,1fr)} }
+  .dist-badge{
+    display:inline-flex; align-items:center; gap:.3rem;
+    background:var(--maroon); color:var(--gold);
+    font-family:var(--head); font-weight:800; font-size:.78rem;
+    padding:.3rem .7rem; border-radius:999px;
+  }
+  .nearest-tag{
+    display:inline-flex; align-items:center;
+    background:var(--pink); color:#fff;
+    font-family:var(--head); font-weight:800; font-size:.72rem;
+    padding:.26rem .65rem; border-radius:999px; text-transform:uppercase; letter-spacing:.04em;
+  }
+  /* Compact 2-Column Location Selector & Active Location Bar */
+  .near-selector-card{
+    background:#fff; border:1px solid var(--line); border-radius:16px;
+    padding:12px; margin-bottom:1rem; box-shadow:var(--shadow);
+  }
+  @media(min-width:640px){ .near-selector-card{padding:14px} }
+  .near-selector-grid{
+    display:grid; grid-template-columns:1fr; gap:10px; align-items:center;
+  }
+  @media(min-width:540px){
+    .near-selector-grid{grid-template-columns:1fr 1fr; gap:12px}
+  }
+  .btn-gps-compact{
+    width:100%; height:46px; min-height:46px; border-radius:10px;
+    background:#C81D77; color:#fff; border:none;
+    font-family:var(--head); font-weight:700; font-size:.88rem;
+    display:inline-flex; align-items:center; justify-content:center; gap:.45rem;
+    cursor:pointer; box-shadow:0 6px 16px rgba(200,29,119,.26); transition:.18s;
+  }
+  .btn-gps-compact:hover{background:#b01767; transform:translateY(-1px)}
+  .city-select-input{
+    width:100%; height:46px; border-radius:10px;
+    border:1.5px solid #E5A922; background:#FDF7E2; color:#222222;
+    font-family:var(--head); font-weight:600; font-size:.88rem;
+    padding:0 12px; cursor:pointer;
+  }
+  .city-select-input:focus{outline:none; border-color:#C81D77; background:#fff}
+  .active-loc-bar{
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    padding:10px 14px; background:#FDF7E2; border:1.5px solid #E5A922;
+    border-radius:12px; margin-bottom:.9rem; font-size:.84rem; color:var(--maroon-deep);
+  }
+  .active-loc-left{display:flex; align-items:center; gap:8px; font-family:var(--head); font-weight:700; min-width:0}
+  .loc-dot{width:9px; height:9px; border-radius:50%; background:#16a34a; flex:none}
+  .active-loc-actions{display:flex; align-items:center; gap:6px; flex:none}
+  .btn-change-loc{
+    min-height:34px; padding:5px 11px; border-radius:999px;
+    border:1px solid var(--maroon); background:#fff; color:var(--maroon);
+    font-family:var(--head); font-weight:700; font-size:.76rem; cursor:pointer;
+  }
+  .btn-change-loc:hover{background:var(--cream-2)}
+  .btn-refresh-ic{
+    width:34px; height:34px; border-radius:50%; border:1px solid #d9c89c;
+    background:#fff; color:var(--maroon); font-weight:800; font-size:.92rem;
+    display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
+  }
+  .btn-refresh-ic:hover{background:var(--cream-2)}
+  .nearest-featured{
+    background:linear-gradient(135deg, #ffffff 0%, #f1fbf4 100%);
+    border:2px solid #16a34a; border-radius:18px;
+    padding:1.2rem; margin-bottom:1.1rem; box-shadow:var(--shadow-lg);
+  }
+  @media(min-width:640px){ .nearest-featured{padding:1.45rem} }
+  .nearest-featured-kicker{
+    font-family:var(--head); font-weight:800; font-size:.76rem; letter-spacing:.08em;
+    text-transform:uppercase; color:#15803d; margin-bottom:.45rem;
+  }
+  .nearest-green-badge{
+    display:inline-flex; align-items:center; gap:.35rem;
+    background:#16a34a; color:#fff;
+    font-family:var(--head); font-weight:800; font-size:.78rem;
+    padding:.32rem .8rem; border-radius:999px; letter-spacing:.03em;
+  }
+  .near-subhead{
+    font-family:var(--head); font-weight:800; font-size:.95rem; color:var(--maroon);
+    margin:1rem 0 .7rem;
+  }
+  .near-toggle-wrap{text-align:center; margin-top:1.1rem}
+
+  /* Tab 3: All Booths */
+  .filter-panel{
+    background:#fff; border-radius:18px; border:1px solid var(--line);
+    box-shadow:var(--shadow); padding:1rem; margin-bottom:1.2rem;
+  }
+  @media(min-width:640px){ .filter-panel{padding:1.25rem} }
+  .chips-scroll{
+    display:flex; gap:.5rem; overflow-x:auto; padding-bottom:.45rem;
+    -webkit-overflow-scrolling:touch; scrollbar-width:thin;
+  }
+  .chip{
+    flex:none; min-height:44px; padding:.5rem .95rem;
+    border-radius:999px; border:1.5px solid #dfd0a8; background:var(--cream);
+    color:var(--maroon); font-family:var(--head); font-weight:700; font-size:.82rem;
+    cursor:pointer; transition:.16s; white-space:nowrap;
+  }
+  .chip:hover{border-color:var(--pink); background:#fff}
+  .chip.active{background:var(--maroon); color:var(--gold); border-color:var(--maroon)}
+
+  .area-filter{margin-top:.75rem}
+  .city-group{
+    background:#fff; border:1px solid var(--line); border-radius:18px;
+    box-shadow:var(--shadow); margin-bottom:1rem; overflow:hidden;
+  }
+  .city-head{
+    width:100%; border:none; background:linear-gradient(135deg, var(--maroon) 0%, var(--maroon-deep) 100%);
+    color:#fff; padding:1rem 1.15rem; cursor:pointer;
+    display:flex; align-items:center; justify-content:space-between; gap:.75rem;
+    text-align:left; min-height:58px;
+  }
+  .city-head-left{display:flex; flex-direction:column; gap:.22rem}
+  .city-title-row{display:flex; align-items:center; flex-wrap:wrap; gap:.5rem}
+  .city-name{font-family:var(--head); font-weight:800; font-size:1.08rem; color:#fff}
+  .city-badge{
+    background:rgba(247,198,49,.2); color:var(--gold); border:1px solid rgba(247,198,49,.4);
+    font-family:var(--head); font-weight:700; font-size:.73rem; padding:.18rem .6rem; border-radius:999px;
+  }
+  .city-dates{font-size:.8rem; color:#f2dce4; font-weight:500}
+  .city-chev{width:22px; height:22px; color:var(--gold); flex:none; transition:transform .2s}
+  .city-group.collapsed .city-chev{transform:rotate(-90deg)}
+  .city-body{padding:1rem; display:grid; grid-template-columns:1fr; gap:.85rem}
+  @media(min-width:760px){ .city-body{grid-template-columns:repeat(2,1fr); padding:1.15rem} }
+  .city-group.collapsed .city-body{display:none}
+
+  .booth-card{
+    background:var(--cream); border:1px solid #e7d7ad; border-radius:14px;
+    padding:1rem; display:flex; flex-direction:column; justify-content:space-between; gap:.8rem;
+  }
+  .booth-card-top{display:flex; align-items:center; justify-content:space-between; gap:.5rem; flex-wrap:wrap}
+  .booth-pill{
+    display:inline-flex; align-items:center; gap:.3rem;
+    background:var(--pink); color:#fff; font-family:var(--head); font-weight:800;
+    font-size:.8rem; padding:.28rem .75rem; border-radius:999px;
+  }
+  .booth-timing{font-size:.78rem; font-weight:700; color:var(--maroon); background:#fff; padding:.25rem .6rem; border-radius:999px; border:1px solid #e7d7ad}
+  .booth-venue{font-family:var(--head); font-weight:700; font-size:.96rem; color:var(--maroon); margin-top:.1rem}
+  .booth-address{font-size:.85rem; color:var(--charcoal); line-height:1.5}
+  .booth-card-actions{display:flex; flex-wrap:wrap; gap:.5rem}
+  .booth-card-actions .btn{flex:1 1 130px; min-height:44px; padding:.55rem .9rem; font-size:.82rem}
+
+  /* E-Voting Card */
+  .evote-card{
+    background:linear-gradient(135deg, #ffffff 0%, #eef9fc 100%);
+    border:1.5px solid #b8e1ec; border-radius:18px; padding:1.3rem;
+    margin-top:1.25rem; display:flex; flex-direction:column; gap:.85rem;
+  }
+  @media(min-width:720px){
+    .evote-card{flex-direction:row; align-items:center; justify-content:space-between; padding:1.5rem}
+  }
+  .evote-card h3{color:var(--teal); font-size:1.1rem; margin-bottom:.25rem}
+  .evote-card p{margin:0; font-size:.9rem; color:var(--charcoal); max-width:42rem}
+
+  /* Official ICSI Electronic Voting Video Guide Card */
+  .video-guide-card{
+    background:var(--cream); border:1.5px solid var(--line); border-radius:18px;
+    box-shadow:var(--shadow); overflow:hidden; margin-top:.4rem; margin-bottom:2.5rem;
+  }
+  .video-guide-head{
+    width:100%; border:none;
+    background:linear-gradient(135deg, var(--maroon) 0%, var(--maroon-deep) 100%);
+    padding:1rem 1.25rem; cursor:pointer; text-align:left;
+    display:flex; align-items:center; justify-content:space-between; gap:.75rem;
+    min-height:58px;
+  }
+  .video-guide-head-left{display:flex; flex-direction:column; gap:.35rem; min-width:0}
+  .video-guide-badge{
+    display:inline-flex; align-items:center; align-self:flex-start;
+    background:var(--pink-deep); color:#fff;
+    font-family:var(--head); font-weight:800; font-size:.7rem; letter-spacing:.05em;
+    padding:.22rem .68rem; border-radius:999px; text-transform:uppercase;
+  }
+  .video-guide-title{
+    font-family:var(--head); font-weight:800; font-size:clamp(1rem, 2.5vw, 1.2rem);
+    color:var(--gold); line-height:1.25;
+  }
+  .video-guide-chev{width:22px; height:22px; color:var(--gold); flex:none; transition:transform .2s}
+  .video-guide-card.collapsed .video-guide-chev{transform:rotate(-90deg)}
+  .video-guide-body{padding:1.15rem}
+  @media(min-width:640px){ .video-guide-body{padding:1.45rem} }
+  .video-guide-card.collapsed .video-guide-body{display:none}
+  .video-frame-wrap{
+    position:relative; width:100%; aspect-ratio:16 / 9;
+    border-radius:12px; overflow:hidden; background:#1c0810;
+    border:2px solid var(--gold); box-shadow:0 10px 26px rgba(61,15,30,.16);
+  }
+  .video-frame-wrap iframe{
+    position:absolute; inset:0; width:100%; height:100%; border:0; display:block;
+  }
+  .video-steps-grid{
+    display:grid; grid-template-columns:1fr; gap:.9rem; margin-top:1.15rem;
+  }
+  @media(min-width:760px){ .video-steps-grid{grid-template-columns:repeat(2,1fr)} }
+  .video-step-box{
+    background:#fff; border:1px solid #e7d7ad; border-radius:14px; padding:1rem 1.1rem;
+  }
+  .video-step-box h3{
+    font-size:.98rem; color:var(--maroon); margin-bottom:.45rem;
+    display:flex; align-items:center; gap:.4rem;
+  }
+  .video-step-box p{margin:0; font-size:.86rem; color:var(--charcoal); line-height:1.58}
+
+  /* Bottom Campaign Appeal Banner */
+  .appeal-banner{
+    background:linear-gradient(135deg, var(--maroon) 0%, var(--maroon-deep) 100%);
+    color:#fff; padding:2rem 0; margin-top:1rem; border-top:3px solid var(--gold);
+  }
+  .appeal-inner{
+    display:flex; flex-direction:column; align-items:center; text-align:center; gap:1rem;
+  }
+  .appeal-inner h2{color:#fff; font-size:clamp(1.15rem, 3vw, 1.55rem); max-width:46rem}
+  .appeal-inner h2 span{color:var(--gold)}
+  .appeal-actions{display:flex; flex-wrap:wrap; justify-content:center; gap:.7rem}
+
+  /* Footer */
+  footer{background:var(--maroon-deep); color:#d8bec8; padding:2rem 0 1.5rem; font-size:.85rem; border-top:1px solid rgba(247,198,49,.2)}
+  .foot-row{display:flex; flex-direction:column; gap:1rem; justify-content:space-between}
+  @media(min-width:720px){ .foot-row{flex-direction:row; align-items:center} }
+  .foot-links{display:flex; flex-wrap:wrap; gap:1rem; font-family:var(--head); font-weight:600}
+  .foot-links a:hover{color:var(--gold)}
+
+  /* Toast */
+  .toast{
+    position:fixed; bottom:20px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--maroon-deep); color:var(--gold); border:1px solid rgba(247,198,49,.45);
+    padding:.7rem 1.2rem; border-radius:999px; font-family:var(--head); font-weight:700; font-size:.85rem;
+    box-shadow:0 12px 30px rgba(0,0,0,.35); opacity:0; pointer-events:none; transition:.22s; z-index:100;
+    white-space:nowrap;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="ribbon">15th REGIONAL COUNCIL ELECTIONS OF THE ICSI &nbsp;•&nbsp; Ballot No. 11 — CS POORNIMA NATTERY SRINIVASAN</div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <b>CS POORNIMA NATTERY SRINIVASAN</b>
+      <span>Ballot No. 11 · SIRC Election 2026</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#journey">Journey</a>
+      <a href="index.html#vision">Vision</a>
+      <a href="index.html#elections">Elections</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="booth-locator.html" class="nav-active" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Find Polling Booth
+      </a>
+      <a class="btn btn-pink nav-cta" href="index.html#elections">Vote Ballot No. 11</a>
+    </nav>
+    <button class="hamburger" id="openMenu" type="button" aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" aria-label="Mobile menu">
+  <div class="drawer-top">
+    <b>Menu</b>
+    <button class="drawer-close" id="closeMenu" type="button" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav>
+    <a href="index.html#home">Home</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#journey">Journey</a>
+    <a href="index.html#vision">Vision</a>
+    <a href="index.html#elections">Elections</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="booth-locator.html" class="active">Find Polling Booth</a>
+    <a class="btn btn-pink" href="index.html#elections">Vote Ballot No. 11</a>
+  </nav>
+</aside>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="hero-bar">
+      <a class="back-link" href="index.html">← Back to Home</a>
+      <div class="hero-center">
+        <img class="hero-avatar" src="candidate-head.webp" alt="CS Poornima Nattery Srinivasan" />
+        <div class="hero-copy">
+          <div class="hero-eyebrow">15TH REGIONAL COUNCIL ELECTIONS OF THE ICSI · SIRC 2026</div>
+          <h1>Know Your Polling Booth</h1>
+          <p>Search by Membership or Mobile No., locate nearby booths via GPS, or browse all 18 SIRC booths.</p>
+        </div>
+      </div>
+      <span class="ballot hero-ballot"><span class="n">11</span> BALLOT NO. 11</span>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <!-- 3-MODE SWITCHER -->
+  <div class="switcher-wrap">
+    <div class="tabs" role="tablist" aria-label="Polling Booth Locator Modes">
+      <button class="tab-btn active" id="tab-find" role="tab" aria-selected="true" aria-controls="panel-find" data-tab="find" type="button">
+        <span>Find My Booth</span>
+      </button>
+      <button class="tab-btn" id="tab-near" role="tab" aria-selected="false" aria-controls="panel-near" data-tab="near" type="button">
+        <span>Booths Near Me</span>
+      </button>
+      <button class="tab-btn" id="tab-booths" role="tab" aria-selected="false" aria-controls="panel-booths" data-tab="booths" type="button">
+        <span>All Booths (18)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- TAB 1: FIND MY BOOTH -->
+  <section class="panel active" id="panel-find" role="tabpanel" aria-labelledby="tab-find">
+    <div class="card">
+      <div class="search-head">
+        <h2>Find Your Allotted Booth</h2>
+        <p>Enter your Membership No. or registered 10-digit Mobile No.</p>
+      </div>
+      <form class="search-form" id="voterSearchForm" autocomplete="off">
+        <div class="input-wrap">
+          <svg class="ic-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
+          <input id="voterInput" class="search-input" type="text" inputmode="text" placeholder="e.g. FCS-10786, 10786, or 98XXXXXXXX" aria-label="Membership number or mobile number" />
+          <button type="button" class="clear-btn" id="voterClear" aria-label="Clear search">&times;</button>
+        </div>
+        <button type="submit" class="btn btn-pink">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
+          Search
+        </button>
+      </form>
+      <p class="search-hint">Instant lookup — ignores spaces, hyphens, and +91.</p>
+      <div id="voterResult" aria-live="polite" style="margin-top:1rem"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: BOOTHS NEAR ME -->
+  <section class="panel" id="panel-near" role="tabpanel" aria-labelledby="tab-near">
+    <div class="near-selector-card" id="nearSelectorCard">
+      <div class="near-selector-grid">
+        <button type="button" class="btn-gps-compact" id="gpsBtn">
+          📍 Use My Current Location
+        </button>
+        <select id="nearCitySelect" class="city-select-input" aria-label="Select City or District">
+          <option value="">Select City / District...</option>
+          <option value="Coimbatore">Coimbatore</option>
+          <option value="Erode / Salem">Erode / Salem</option>
+          <option value="Chennai">Chennai</option>
+          <option value="Bengaluru">Bengaluru</option>
+          <option value="Hyderabad">Hyderabad</option>
+          <option value="Kochi">Kochi</option>
+          <option value="Thiruvananthapuram">Thiruvananthapuram</option>
+          <option value="Thrissur">Thrissur</option>
+          <option value="Visakhapatnam">Visakhapatnam</option>
+          <option value="Kanchipuram">Kanchipuram</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="spinner-box" id="gpsSpinner" aria-live="polite">
+      <div class="spinner"></div>
+      <span>Acquiring your high-accuracy GPS coordinates…</span>
+    </div>
+
+    <div id="gpsResult" aria-live="polite"></div>
+  </section>
+
+  <!-- TAB 3: ALL BOOTHS (#booths) -->
+  <section class="panel" id="panel-booths" role="tabpanel" aria-labelledby="tab-booths">
+    <div class="filter-panel" id="booths">
+      <div class="chips-scroll" id="cityChips" role="group" aria-label="Filter booths by city"></div>
+      <div class="area-filter">
+        <div class="input-wrap">
+          <svg class="ic-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
+          <input id="areaFilter" class="search-input" type="text" placeholder="Filter by booth no. (e.g. S5), venue, area, or city…" aria-label="Filter booths by keyword" />
+          <button type="button" class="clear-btn" id="areaClear" aria-label="Clear filter">&times;</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="allBoothsList"></div>
+
+    <div class="evote-card">
+      <div>
+        <h3>💻 Remote E-Voting (Other Places)</h3>
+        <p><strong>Date &amp; Timings:</strong> Friday, 18th December 2026 · 08:00 AM – 08:00 PM.<br>
+        Members in cities without a physical polling booth vote via Remote E-Voting. Note: Members allotted physical polling booths can vote from <strong>any booth</strong> in the SIRC region.</p>
+      </div>
+      <a class="btn btn-maroon" href="https://www.icsi.edu/election-2026" target="_blank" rel="noopener">
+        Visit ICSI Election Portal ↗
+      </a>
+    </div>
+  </section>
+
+  <!-- HOW TO VOTE: OFFICIAL ICSI ELECTRONIC VOTING PROCESS -->
+  <section class="video-guide-card" id="videoGuideCard" aria-labelledby="videoGuideHeading">
+    <button type="button" class="video-guide-head" id="videoGuideToggle" aria-expanded="true" aria-controls="videoGuideBody">
+      <span class="video-guide-head-left">
+        <span class="video-guide-badge">OFFICIAL ICSI GUIDE • 4:33 MIN</span>
+        <span class="video-guide-title" id="videoGuideHeading">How to Vote: Official ICSI Electronic Voting Process</span>
+      </span>
+      <svg class="video-guide-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="video-guide-body" id="videoGuideBody">
+      <div class="video-frame-wrap">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/-lyG7-_hdBw?rel=0&modestbranding=1"
+          title="ICSI Elections 2026 - Electronic Voting Process"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+      </div>
+      <div class="video-steps-grid">
+        <div class="video-step-box">
+          <h3>🏛️ 1. Venue Voting (At Polling Booth)</h3>
+          <p>Carry Membership ID or Govt. Photo ID (Aadhaar, Passport, Driving Licence, Voter ID, or PAN) &rarr; Verify identity &amp; collect OTP &rarr; Sign register &amp; get inked &rarr; Enter voting chamber, log in with Membership ID + OTP &rarr; Select Regional Council Election &rarr; Mark <strong>Preference &ldquo;1&rdquo;</strong> against <strong>CS POORNIMA NATTERY SRINIVASAN (Ballot No. 11)</strong> &rarr; Review &amp; Click <strong>Confirm</strong>.</p>
+        </div>
+        <div class="video-step-box">
+          <h3>💻 2. Remote e-Voting (Eligible Voters)</h3>
+          <p>Open voting link from registered email &rarr; Enter Membership No. &rarr; Verify OTP sent to registered mobile &amp; email &rarr; Select Regional Council Election &rarr; Mark <strong>Preference &ldquo;1&rdquo;</strong> against <strong>CS POORNIMA NATTERY SRINIVASAN (Ballot No. 11)</strong> &rarr; Review &amp; Click <strong>Confirm</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- BOTTOM CAMPAIGN APPEAL BANNER -->
+<section class="appeal-banner" aria-label="Campaign appeal and helpline">
+  <div class="wrap appeal-inner">
+    <span class="ballot big"><span class="n">11</span> BALLOT No. 11</span>
+    <h2>My Humble Request For <span>First Preference Vote</span> — Mark Numeral ‘1’ opposite <span>CS POORNIMA NATTERY SRINIVASAN</span></h2>
+    <div class="appeal-actions">
+      <a class="btn btn-gold" href="tel:+918148906831">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>
+        Call Helpline: 81489 06831
+      </a>
+      <a class="btn btn-wa" href="https://wa.me/918148906831?text=Hello%2C%20I%20need%20assistance%20regarding%20SIRC%202026%20Polling%20Booth%20information." target="_blank" rel="noopener">
+        💬 WhatsApp Support
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>
+      <strong style="color:#fff;font-family:var(--head)">CS POORNIMA NATTERY SRINIVASAN</strong> · <span style="color:var(--gold)">Ballot No. 11 · SIRC Election 2026</span><br>
+      <span>Campaign website for the 15th Regional Council Elections of the ICSI (SIRC). Not an official communication of the Institute.</span>
+    </div>
+    <div class="foot-links">
+      <a href="index.html">Main Campaign</a>
+      <a href="https://www.icsi.edu/election-2026" target="_blank" rel="noopener">icsi.edu/election-2026</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Embedded Voter Dataset (window.SIRC_BOOTHS) -->
+<script src="booths.js"></script>
+<script>
+(function(){
+  "use strict";
+  var $=function(s,c){ return (c||document).querySelector(s); };
+  var $$=function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  /* ---- All 18 SIRC Physical Booths with Coordinates & Metadata ---- */
+  var BOOTHS_18 = [
+    {
+      no:"S1", code:"S-1", city:"Bengaluru",
+      venue:"Bengaluru Chapter of SIRC of the ICSI",
+      addr:"No. 5, 1st Main Road, KSSIDC Industrial Estate, 6th Block, Rajajinagar, West of Chord Road, Bengaluru – 560010",
+      dates:"Thu 17th & Fri 18th Dec 2026", timings:"08:00 AM – 08:00 PM",
+      lat:12.9817, lng:77.5522
+    },
+    {
+      no:"S2", code:"S-2", city:"Bengaluru",
+      venue:"Institute of Agricultural Technologists",
+      addr:"15, Queens Road, Bangalore – 560052",
+      dates:"Thu 17th & Fri 18th Dec 2026", timings:"08:00 AM – 08:00 PM",
+      lat:12.9866, lng:77.5960
+    },
+    {
+      no:"S3", code:"S-3", city:"Bengaluru",
+      venue:"Rotary Club, Rotary House of Service",
+      addr:"Bangalore Indiranagar, 2143, 16th Main HAL II Stage, Bangalore – 560008",
+      dates:"Thu 17th & Fri 18th Dec 2026", timings:"08:00 AM – 08:00 PM",
+      lat:12.9718, lng:77.6489
+    },
+    {
+      no:"S4", code:"S-4", city:"Bengaluru",
+      venue:"Bangalore Chapter of the Institute of Cost Accountants of India",
+      addr:"81, Mallikarjuna Temple Street, Basavanagudi, Bangalore – 560004",
+      dates:"Thu 17th & Fri 18th Dec 2026", timings:"08:00 AM – 08:00 PM",
+      lat:12.9426, lng:77.5715
+    },
+    {
+      no:"S5", code:"S-5", city:"Chennai",
+      venue:"The Southern India Chamber of Commerce and Industry (SICCI)",
+      addr:"M A Chidambaram Conference Hall, Indian Chamber Buildings, No.6, P.B. No. 1208, Esplanade, Chennai – 600104",
+      dates:"Thu 17th & Fri 18th Dec 2026", timings:"08:00 AM – 08:00 PM",
+      lat:13.0897, lng:80.2896
+    },
+    {
+      no:"S6", code:"S-6", city:"Chennai",
+      venue:"Southern India Regional Office of the ICSI (‘ICSI-SIRC House’)",
+      addr:"No. 9, Wheat Crofts Road, Nungambakkam, Chennai – 600034",
+      dates:"Thu 17th & Fri 18th Dec 2026", timings:"08:00 AM – 08:00 PM",
+      lat:13.0637, lng:80.2449
+    },
+    {
+      no:"S7", code:"S-7", city:"Chennai",
+      venue:"The Industrial Estate Manufacturers’ Association (IEMA)",
+      addr:"KVK Hall, 2nd Floor, No. 10, GST Road, Guindy, Chennai – 600032",
+      dates:"Thu 17th & Fri 18th Dec 2026", timings:"08:00 AM – 08:00 PM",
+      lat:13.0085, lng:80.2122
+    },
+    {
+      no:"S8", code:"S-8", city:"Hyderabad",
+      venue:"Hyderabad Chapter of SIRC of ICSI",
+      addr:"6-3-609/5, Anand Nagar Colony, Khairatabad, Hyderabad – 500004",
+      dates:"Fri 18th Dec 2026", timings:"08:00 AM – 08:00 PM",
+      lat:17.4139, lng:78.4583
+    },
+    {
+      no:"S9", code:"S-9", city:"Hyderabad",
+      venue:"ICSI - CCGRT Hyderabad",
+      addr:"Survey No.1, Genpact Road, Near Mallikarjuna Swamy Temple, Uppal, Hyderabad – 500039",
+      dates:"Fri 18th Dec 2026", timings:"08:00 AM – 08:00 PM",
+      lat:17.4058, lng:78.5591
+    },
+    {
+      no:"S10", code:"S-10", city:"Hyderabad",
+      venue:"YMCA – MEETING ROOM No.1",
+      addr:"Door No 9-1-38, SD Road, Near St. Mary’s Road, Bharat Nagar, Secunderabad – 500003, Telangana",
+      dates:"Fri 18th Dec 2026", timings:"08:00 AM – 08:00 PM",
+      lat:17.4399, lng:78.4983
+    },
+    {
+      no:"S11", code:"S-11", city:"Hyderabad",
+      venue:"The Apparel Training & Design Centre (ATDC Hyderabad)",
+      addr:"Survey 64, Opp. Hotel Avasa, Near Metro Pillar No.1771, Madhapur, HI-TECH CITY, Hyderabad – 500081",
+      dates:"Fri 18th Dec 2026", timings:"08:00 AM – 08:00 PM",
+      lat:17.4483, lng:78.3808
+    },
+    {
+      no:"S12", code:"S-12", city:"Hyderabad",
+      venue:"Prathibha Degree and P.G. College",
+      addr:"H.No.12-6-2/206, 207 & 210, Vivek Nagar, Kukatpally, Opp. Metro Pillar No. 814, Opp. BJP Office, Hyderabad – 500072",
+      dates:"Fri 18th Dec 2026", timings:"08:00 AM – 08:00 PM",
+      lat:17.4849, lng:78.4138
+    },
+    {
+      no:"S13", code:"S-13", city:"Visakhapatnam",
+      venue:"Visakhapatnam Chapter of SIRC of the ICSI",
+      addr:"D.No.48-3-39, Sarayu Residency, 3rd Floor, 2F-2, Opp. Days & Night Hospital, Srinagar, Visakhapatnam – 530016",
+      dates:"Fri 18th Dec 2026", timings:"08:00 AM – 08:00 PM",
+      lat:17.7279, lng:83.3090
+    },
+    {
+      no:"S14", code:"S-14", city:"Kochi",
+      venue:"Kochi Chapter of SIRC of ICSI",
+      addr:"ICSI House, 636/A, Judges Avenue, RBI Quarters Road, Behind Indian Express, Kaloor, Kochi, Kerala – 682017",
+      dates:"Fri 18th Dec 2026", timings:"08:00 AM – 08:00 PM",
+      lat:9.9936, lng:76.2909
+    },
+    {
+      no:"S15", code:"S-15", city:"Thiruvananthapuram",
+      venue:"Thiruvananthapuram Chapter of SIRC of ICSI",
+      addr:"24/3233, Sai Siddhi, Belhaven Road, Kowdiar, Thiruvananthapuram – 695003, Kerala",
+      dates:"Fri 18th Dec 2026", timings:"08:00 AM – 08:00 PM",
+      lat:8.5229, lng:76.9606
+    },
+    {
+      no:"S16", code:"S-16", city:"Thrissur",
+      venue:"Thrissur Chapter of SIRC of ICSI",
+      addr:"Door No. 29/550, Sree Residency, Opposite Lakshmi Sweet, Press Club Road, Round North, Thrissur – 680001",
+      dates:"Fri 18th Dec 2026", timings:"08:00 AM – 08:00 PM",
+      lat:10.5276, lng:76.2144
+    },
+    {
+      no:"S17", code:"S-17", city:"Coimbatore",
+      venue:"Coimbatore Chapter of SIRC of ICSI",
+      addr:"ICSI House, SF No. 542/1, Lakshmibai Nagar, Near Airport, Civil Aerodrome Post, Coimbatore – 641014, Tamil Nadu",
+      dates:"Fri 18th Dec 2026", timings:"08:00 AM – 08:00 PM",
+      lat:11.0168, lng:76.9558
+    },
+    {
+      no:"S18", code:"S-18", city:"Kanchipuram",
+      venue:"Sri Sankara Arts and Science College (Autonomous)",
+      addr:"Enathur, Kanchipuram – 631561",
+      dates:"Fri 18th Dec 2026", timings:"08:00 AM – 08:00 PM",
+      lat:12.8396, lng:79.7267
+    }
+  ];
+
+  var CITY_GROUPS = [
+    { city:"Bengaluru", range:"S1 – S4", dates:"Thu 17th & Fri 18th Dec 2026", count:4 },
+    { city:"Chennai", range:"S5 – S7", dates:"Thu 17th & Fri 18th Dec 2026", count:3 },
+    { city:"Hyderabad", range:"S8 – S12", dates:"Fri 18th Dec 2026", count:5 },
+    { city:"Visakhapatnam", range:"S13", dates:"Fri 18th Dec 2026", count:1 },
+    { city:"Kochi", range:"S14", dates:"Fri 18th Dec 2026", count:1 },
+    { city:"Thiruvananthapuram", range:"S15", dates:"Fri 18th Dec 2026", count:1 },
+    { city:"Thrissur", range:"S16", dates:"Fri 18th Dec 2026", count:1 },
+    { city:"Coimbatore", range:"S17", dates:"Fri 18th Dec 2026", count:1 },
+    { city:"Kanchipuram", range:"S18", dates:"Fri 18th Dec 2026", count:1 }
+  ];
+
+  var BOOTH_MAP = {};
+  BOOTHS_18.forEach(function(b){
+    BOOTH_MAP[b.no.toUpperCase()] = b;
+    BOOTH_MAP[b.code.toUpperCase()] = b;
+  });
+
+  function esc(s){
+    return (s==null?"":String(s)).replace(/[&<>"']/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  function showToast(msg){
+    var t=$("#toast");
+    if(!t) return;
+    t.textContent=msg;
+    t.classList.add("show");
+    clearTimeout(t._tid);
+    t._tid=setTimeout(function(){ t.classList.remove("show"); }, 2400);
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        showToast("Details copied to clipboard!");
+      }).catch(function(){ fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+  function fallbackCopy(text){
+    var ta=document.createElement("textarea");
+    ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); showToast("Details copied to clipboard!"); }catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  function mapsDirUrl(b, fallbackAddr){
+    if(b && typeof b.lat === "number" && typeof b.lng === "number"){
+      return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(b.lat + "," + b.lng);
+    }
+    return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(fallbackAddr || "");
+  }
+
+  function waBoothUrl(opts){
+    var lines = [];
+    if(opts.voterName){
+      lines.push("🗳️ *SIRC Election 2026 – My Polling Booth*");
+      lines.push("*Member:* " + opts.voterName + " (" + opts.mem + ")");
+    } else {
+      lines.push("🗳️ *SIRC Election 2026 – Polling Booth Details*");
+    }
+    lines.push("*Booth:* " + opts.boothLabel + (opts.city ? " (" + opts.city + ")" : ""));
+    if(opts.address) lines.push("*Address:* " + opts.address);
+    if(opts.date) lines.push("*Date & Timings:* " + opts.date + " | " + (opts.timing || "08:00 AM – 08:00 PM"));
+    if(opts.mapUrl) lines.push("📍 *Map Directions:* " + opts.mapUrl);
+    lines.push("");
+    lines.push("🙏 Vote 1st Preference (Mark '1') for *CS Poornima Nattery Srinivasan – Ballot No. 11* (SIRC Election 2026).");
+    return "https://wa.me/?text=" + encodeURIComponent(lines.join("\n"));
+  }
+
+  /* ---- Header & Mobile Drawer ---- */
+  var nav=$("#nav");
+  window.addEventListener("scroll",function(){ nav.classList.toggle("scrolled", window.scrollY>10); },{passive:true});
+  var drawer=$("#drawer"), backdrop=$("#backdrop"), openBtn=$("#openMenu"), closeBtn=$("#closeMenu");
+  function openDrawer(){ drawer.classList.add("open"); backdrop.classList.add("open"); openBtn.setAttribute("aria-expanded","true"); document.body.style.overflow="hidden"; }
+  function closeDrawer(){ drawer.classList.remove("open"); backdrop.classList.remove("open"); openBtn.setAttribute("aria-expanded","false"); document.body.style.overflow=""; }
+  openBtn.addEventListener("click", openDrawer);
+  closeBtn.addEventListener("click", closeDrawer);
+  backdrop.addEventListener("click", closeDrawer);
+  $$("#drawer a").forEach(function(a){ a.addEventListener("click", closeDrawer); });
+
+  /* ---- 3-Tab Switcher & Hash Navigation ---- */
+  var tabBtns=$$(".tab-btn"), panels=$$(".panel");
+  function activateTab(tabName, shouldScroll){
+    tabBtns.forEach(function(b){
+      var on = b.getAttribute("data-tab") === tabName;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    panels.forEach(function(p){
+      p.classList.toggle("active", p.id === "panel-" + tabName);
+    });
+    if(shouldScroll){
+      var target = tabName === "booths" ? $("#booths") : $(".switcher-wrap");
+      if(target) setTimeout(function(){ target.scrollIntoView({behavior:"smooth", block:"start"}); }, 40);
+    }
+  }
+  tabBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var t = b.getAttribute("data-tab");
+      activateTab(t, false);
+      if(t === "booths") history.replaceState(null, "", "#booths");
+      else if(t === "near") history.replaceState(null, "", "#near-me");
+      else history.replaceState(null, "", "#find");
+    });
+  });
+
+  function syncFromHash(){
+    var h = (window.location.hash || "").toLowerCase();
+    if(h === "#booths" || h === "#all"){
+      activateTab("booths", true);
+    } else if(h === "#near-me" || h === "#nearby"){
+      activateTab("near", true);
+    } else if(h === "#find"){
+      activateTab("find", false);
+    }
+  }
+  window.addEventListener("hashchange", syncFromHash);
+
+  /* ---- TAB 1: Voter Lookup (window.SIRC_BOOTHS) ---- */
+  var PB = window.SIRC_BOOTHS || null, byMem=null, byPhone=null, byMemNum=null, pbReady=false;
+  function normMem(s){ return (s||"").toString().toUpperCase().replace(/[^A-Z0-9]/g,""); }
+  function normPhone(s){
+    var d=(s||"").toString().replace(/\D/g,"");
+    if(d.length>10 && d.indexOf("91")===0) d=d.slice(-10);
+    d=d.replace(/^0+/,"");
+    if(d.length>10) d=d.slice(-10);
+    return d;
+  }
+  function buildIndex(){
+    if(pbReady) return true;
+    PB = window.SIRC_BOOTHS || PB;
+    if(!PB || !PB.rows) return false;
+    byMem={}; byPhone={}; byMemNum={};
+    for(var i=0;i<PB.rows.length;i++){
+      var r=PB.rows[i];
+      var mk=normMem(r[1]); if(mk) (byMem[mk]=byMem[mk]||[]).push(i);
+      var mn=(r[1]||"").toString().replace(/\D/g,""); if(mn) (byMemNum[mn]=byMemNum[mn]||[]).push(i);
+      var pk=normPhone(r[2]); if(pk.length===10) (byPhone[pk]=byPhone[pk]||[]).push(i);
+    }
+    pbReady=true;
+    return true;
+  }
+  function lookupVoter(q){
+    if(!buildIndex()) return [];
+    q=(q||"").trim(); if(!q) return [];
+    var hits=[], mk=normMem(q);
+    if(mk && byMem[mk]) hits=byMem[mk].slice();
+    var digits=q.replace(/\D/g,"");
+    if(!hits.length){
+      var pk=normPhone(q);
+      if(pk.length===10 && byPhone[pk]) hits=byPhone[pk].slice();
+    }
+    if(!hits.length && digits.length>=1 && digits.length<=9 && byMemNum[digits]){
+      hits=byMemNum[digits].slice();
+    }
+    return hits;
+  }
+
+  function formatDateLabel(rawDate, city){
+    if(rawDate && rawDate.indexOf("17")!==-1) return "Thu 17th & Fri 18th Dec 2026";
+    if(city==="CHENNAI" || city==="BENGALURU") return "Thu 17th & Fri 18th Dec 2026";
+    return "Fri 18th Dec 2026";
+  }
+
+  function renderVoterCard(idx){
+    var r = PB.rows[idx];
+    var name = r[0], mem = r[1], city = PB.cities[r[3]] || "";
+    var type = PB.types[r[4]] || "";
+    var bRaw = PB.booths[r[5]] || {no:"", addr:""};
+    var rawDate = PB.dates[r[6]] || "";
+    var rawTiming = PB.timings[r[7]] || "08:00 AM – 08:00 PM";
+    var timing = rawTiming.replace(/8\.00/g,"08:00").replace(/\s+to\s+/i," – ");
+    var serial = r[8] || "";
+
+    var isPhysical = bRaw.no && bRaw.no.toLowerCase() !== "online";
+    var meta = isPhysical ? (BOOTH_MAP[bRaw.no.toUpperCase()] || null) : null;
+    var boothDisplay = isPhysical ? (meta ? meta.no : bRaw.no) : "Remote e-Voting";
+    var dateDisplay = formatDateLabel(rawDate, city);
+    var addrDisplay = isPhysical ? (meta ? meta.venue + ", " + meta.addr : bRaw.addr) : "Online Remote E-Voting (www.icsi.edu/election-2026)";
+    var mapUrl = isPhysical ? mapsDirUrl(meta, addrDisplay) : "";
+    var waUrl = waBoothUrl({
+      voterName: name,
+      mem: mem,
+      boothLabel: isPhysical ? ("Booth " + boothDisplay) : "Remote e-Voting",
+      city: city,
+      address: addrDisplay,
+      date: dateDisplay,
+      timing: timing,
+      mapUrl: mapUrl
+    });
+    var copyStr = [
+      "SIRC Election 2026 – Polling Booth Details",
+      "Name: " + name,
+      "Membership No.: " + mem + (serial ? " | Serial No.: " + serial : ""),
+      "Voting Type: " + (isPhysical ? "Physical Polling Booth" : "Remote e-Voting"),
+      "Booth: " + boothDisplay + (city ? " (" + city + ")" : ""),
+      "Address: " + addrDisplay,
+      "Date & Timings: " + dateDisplay + " | " + timing,
+      mapUrl ? "Map: " + mapUrl : ""
+    ].filter(Boolean).join("\n");
+
+    return '<article class="voter-card">' +
+      '<div class="voter-top">' +
+        '<div>' +
+          '<div class="voter-name">' + esc(name) + '</div>' +
+          '<div class="voter-meta">' +
+            '<span class="pill-mem">' + esc(mem) + '</span>' +
+            (serial ? '<span class="pill-serial">Serial No. ' + esc(serial) + '</span>' : '') +
+          '</div>' +
+        '</div>' +
+        '<span class="vote-badge ' + (isPhysical ? 'physical' : 'evoting') + '">' +
+          (isPhysical ? '🏛️ Physical Polling Booth' : '💻 Remote e-Voting') +
+        '</span>' +
+      '</div>' +
+      '<div class="booth-highlight">' +
+        '<div class="booth-num-box"><small>' + (isPhysical ? 'Booth' : 'Mode') + '</small><span>' + esc(isPhysical ? boothDisplay : 'Online') + '</span></div>' +
+        '<div>' +
+          '<div class="booth-city-lbl">' + esc(city || 'SIRC Region') + '</div>' +
+          '<div class="booth-addr-txt">' + esc(addrDisplay) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="detail-grid">' +
+        '<div class="detail-item"><div class="k">Polling Date &amp; Timings</div><div class="v">' + esc(dateDisplay) + ' | ' + esc(timing) + '</div></div>' +
+        '<div class="detail-item"><div class="k">Voting Category</div><div class="v">' + esc(type || (isPhysical ? 'Polling Booth' : 'Remote E-Voting')) + '</div></div>' +
+      '</div>' +
+      (isPhysical ? '<div class="sirc-rule-note">ℹ️ <span><strong>Important SIRC Rule:</strong> Members allotted Polling booths can vote from any booth in the SIRC region.</span></div>' : '') +
+      '<div class="card-actions">' +
+        (isPhysical
+          ? '<a class="btn btn-pink" href="' + esc(mapUrl) + '" target="_blank" rel="noopener">🗺️ Get Map Directions</a>'
+          : '<a class="btn btn-pink" href="https://www.icsi.edu/election-2026" target="_blank" rel="noopener">🔗 Visit ICSI e-Voting</a>') +
+        '<a class="btn btn-wa" href="' + esc(waUrl) + '" target="_blank" rel="noopener">💬 Share on WhatsApp</a>' +
+        '<button type="button" class="btn btn-outline js-copy-card" data-copy="' + esc(copyStr) + '">📋 Copy Details</button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  var voterInput=$("#voterInput"), voterClear=$("#voterClear"), voterResult=$("#voterResult"), voterForm=$("#voterSearchForm");
+  function runVoterSearch(){
+    var q = voterInput.value;
+    voterClear.classList.toggle("show", q.length > 0);
+    if(!q.trim()){ voterResult.innerHTML=""; return; }
+    var hits = lookupVoter(q);
+    if(!hits.length){
+      voterResult.innerHTML =
+        '<div class="empty-state">' +
+          '<h3>No match found for “' + esc(q.trim()) + '”</h3>' +
+          '<p>Please verify your Membership No. (e.g. ACS-12345 / FCS-10786) or 10-digit Phone Number, or call the campaign helpline <a href="tel:+918148906831" style="color:var(--pink-deep);font-weight:700">81489 06831</a>.</p>' +
+        '</div>';
+      return;
+    }
+    var html = '<div class="search-status"><span>' + hits.length + ' voter match' + (hits.length>1?'es':'') + ' found</span>' +
+      '<button type="button" class="btn btn-outline" style="min-height:36px;padding:.3rem .8rem;font-size:.78rem" id="resetVoterBtn">↻ New Search</button></div>';
+    for(var i=0;i<hits.length;i++) html += renderVoterCard(hits[i]);
+    voterResult.innerHTML = html;
+  }
+
+  var searchTimer = null;
+  voterInput.addEventListener("input", function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(runVoterSearch, 140);
+  });
+  voterForm.addEventListener("submit", function(e){ e.preventDefault(); runVoterSearch(); });
+  voterClear.addEventListener("click", function(){ voterInput.value=""; runVoterSearch(); voterInput.focus(); });
+  voterResult.addEventListener("click", function(e){
+    var copyBtn = e.target.closest ? e.target.closest(".js-copy-card") : null;
+    if(copyBtn){ copyText(copyBtn.getAttribute("data-copy") || ""); return; }
+    if(e.target && e.target.id === "resetVoterBtn"){
+      voterInput.value=""; runVoterSearch(); voterInput.focus();
+    }
+  });
+
+  /* ---- TAB 2: Booths Near Me (Haversine + GPS + Compact Dropdown + Auto-Hide Selector) ---- */
+  var gpsBtn=$("#gpsBtn"), gpsSpinner=$("#gpsSpinner"), gpsResult=$("#gpsResult");
+  var nearSelectorCard=$("#nearSelectorCard"), nearCitySelect=$("#nearCitySelect");
+  var NEAR_CITY_COORDS = [
+    { label:"Coimbatore", lat:11.0168, lng:76.9558 },
+    { label:"Erode / Salem", lat:11.3410, lng:77.7172 },
+    { label:"Chennai", lat:13.0827, lng:80.2707 },
+    { label:"Bengaluru", lat:12.9716, lng:77.5946 },
+    { label:"Hyderabad", lat:17.3850, lng:78.4867 },
+    { label:"Kochi", lat:9.9312, lng:76.2673 },
+    { label:"Thiruvananthapuram", lat:8.5241, lng:76.9366 },
+    { label:"Thrissur", lat:10.5276, lng:76.2144 },
+    { label:"Visakhapatnam", lat:17.6868, lng:83.2185 },
+    { label:"Kanchipuram", lat:12.8342, lng:79.7036 }
+  ];
+  var lastNearState = null;
+
+  function haversineKm(lat1, lon1, lat2, lon2){
+    var R = 6371, toRad = Math.PI / 180;
+    var dLat = (lat2 - lat1) * toRad;
+    var dLon = (lon2 - lon1) * toRad;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) *
+            Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return R * 2 * Math.asin(Math.min(1, Math.sqrt(a)));
+  }
+
+  function formatDistKm(km){
+    return "~" + km.toFixed(1) + " km away";
+  }
+
+  function buildBoothCardHtml(b, distanceKm){
+    var distTxt = formatDistKm(distanceKm);
+    var mapUrl = mapsDirUrl(b, b.venue + ", " + b.addr);
+    var waUrl = waBoothUrl({
+      boothLabel: "Booth " + b.no,
+      city: b.city,
+      address: b.venue + ", " + b.addr,
+      date: b.dates,
+      timing: b.timings,
+      mapUrl: mapUrl
+    });
+    return '<article class="booth-card">' +
+      '<div>' +
+        '<div class="booth-card-top">' +
+          '<span class="booth-pill">Booth ' + esc(b.no) + ' · ' + esc(b.city) + '</span>' +
+          '<span class="dist-badge">📍 ' + esc(distTxt) + '</span>' +
+        '</div>' +
+        '<div class="booth-venue" style="margin-top:.55rem">' + esc(b.venue) + '</div>' +
+        '<div class="booth-address" style="margin-top:.25rem">' + esc(b.addr) + '</div>' +
+        '<div style="margin-top:.45rem;font-size:.78rem;font-weight:700;color:var(--maroon-deep)">🗓️ ' + esc(b.dates) + ' · ' + esc(b.timings) + '</div>' +
+      '</div>' +
+      '<div class="booth-card-actions">' +
+        '<a class="btn btn-pink" href="' + esc(mapUrl) + '" target="_blank" rel="noopener">🗺️ Get Map Directions</a>' +
+        '<a class="btn btn-wa" href="' + esc(waUrl) + '" target="_blank" rel="noopener">💬 Share on WhatsApp</a>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderRankedBooths(uLat, uLng, mode, cityLabel, accuracyMeters, showAll){
+    lastNearState = { uLat:uLat, uLng:uLng, mode:mode, cityLabel:cityLabel, accuracyMeters:accuracyMeters, showAll:!!showAll };
+    if(nearSelectorCard) nearSelectorCard.style.display = "none";
+
+    var boothsWithDistance = BOOTHS_18.map(function(b){
+      return {
+        booth: b,
+        distanceKm: haversineKm(Number(uLat), Number(uLng), Number(b.lat), Number(b.lng))
+      };
+    });
+    boothsWithDistance.sort(function(a, b){ return a.distanceKm - b.distanceKm; });
+
+    var closest = boothsWithDistance[0];
+    var rest = boothsWithDistance.slice(1);
+    var within150 = boothsWithDistance.filter(function(item){ return item.distanceKm <= 150; });
+    var visibleRest = showAll
+      ? rest
+      : (within150.length > 0 ? within150.slice(1) : rest.slice(0, 2));
+
+    var statusText = "";
+    if(mode === "city" && cityLabel){
+      statusText = "Near: " + cityLabel;
+    } else {
+      var accTxt = "";
+      if(typeof accuracyMeters === "number" && !isNaN(accuracyMeters)){
+        accTxt = " (±" + (accuracyMeters >= 1000 ? (accuracyMeters/1000).toFixed(1) + " km" : Math.round(accuracyMeters) + " m") + ")";
+      }
+      statusText = "GPS: " + Number(uLat).toFixed(4) + "° N, " + Number(uLng).toFixed(4) + "° E" + accTxt;
+    }
+
+    var statusHtml = '<div class="active-loc-bar">' +
+      '<div class="active-loc-left"><span class="loc-dot" aria-hidden="true"></span><span>' + esc(statusText) + '</span></div>' +
+      '<div class="active-loc-actions">' +
+        '<button type="button" class="btn-change-loc js-change-loc">Change Location</button>' +
+        '<button type="button" class="btn-refresh-ic js-refresh-gps" title="Refresh GPS location" aria-label="Refresh GPS location">↻</button>' +
+      '</div>' +
+    '</div>';
+
+    var cb = closest.booth;
+    var cMapUrl = mapsDirUrl(cb, cb.venue + ", " + cb.addr);
+    var cWaUrl = waBoothUrl({
+      boothLabel: "Booth " + cb.no,
+      city: cb.city,
+      address: cb.venue + ", " + cb.addr,
+      date: cb.dates,
+      timing: cb.timings,
+      mapUrl: cMapUrl
+    });
+
+    var featuredHtml = '<article class="nearest-featured">' +
+      '<div class="nearest-featured-kicker">Nearest Booth to Your Location</div>' +
+      '<div class="booth-card-top" style="margin-bottom:.6rem">' +
+        '<span class="booth-pill" style="font-size:.88rem;padding:.35rem .85rem">Booth ' + esc(cb.no) + ' · ' + esc(cb.city) + '</span>' +
+        '<span class="nearest-green-badge">NEAREST BOOTH • ' + esc(formatDistKm(closest.distanceKm)) + '</span>' +
+      '</div>' +
+      '<div class="booth-venue" style="font-size:1.05rem">' + esc(cb.venue) + '</div>' +
+      '<div class="booth-address" style="margin-top:.3rem">' + esc(cb.addr) + '</div>' +
+      '<div style="margin-top:.55rem;font-size:.82rem;font-weight:700;color:var(--maroon-deep)">🗓️ ' + esc(cb.dates) + ' · ' + esc(cb.timings) + '</div>' +
+      '<div class="booth-card-actions" style="margin-top:.9rem">' +
+        '<a class="btn btn-pink" href="' + esc(cMapUrl) + '" target="_blank" rel="noopener">🗺️ Get Map Directions</a>' +
+        '<a class="btn btn-wa" href="' + esc(cWaUrl) + '" target="_blank" rel="noopener">💬 Share on WhatsApp</a>' +
+      '</div>' +
+    '</article>';
+
+    var restHtml = "";
+    if(visibleRest.length > 0){
+      var label = showAll
+        ? "All Remaining SIRC Polling Booths"
+        : (within150.length > 0 ? "Other Nearby Booths (Within 150 km)" : "Next Closest SIRC Booths (Top 3)");
+      restHtml = '<div class="near-subhead">' + esc(label) + '</div><div class="near-grid">' +
+        visibleRest.map(function(item){ return buildBoothCardHtml(item.booth, item.distanceKm); }).join("") +
+      '</div>';
+    }
+
+    var toggleHtml = '<div class="near-toggle-wrap">' +
+      '<button type="button" class="btn btn-outline js-toggle-all-near">' +
+        (showAll ? 'Show Only Nearest Booths' : 'Show All 18 SIRC Booths') +
+      '</button>' +
+    '</div>';
+
+    gpsResult.innerHTML = statusHtml + featuredHtml + restHtml + toggleHtml;
+  }
+
+  function renderGpsFallback(reason){
+    if(nearSelectorCard) nearSelectorCard.style.display = "";
+    gpsResult.innerHTML =
+      '<div class="gps-fallback">' +
+        '<h3>Location access unavailable</h3>' +
+        '<p>' + esc(reason) + ' Please choose your city or district from the dropdown above, or browse all 18 booths.</p>' +
+        '<button type="button" class="btn btn-maroon js-go-all">🏛️ Browse All 18 Booths</button>' +
+      '</div>';
+  }
+
+  function requestGpsLocation(){
+    if(!navigator.geolocation){
+      renderGpsFallback("Your browser does not support GPS geolocation.");
+      return;
+    }
+    if(nearCitySelect) nearCitySelect.value = "";
+    gpsSpinner.classList.add("show");
+    gpsResult.innerHTML="";
+    navigator.geolocation.getCurrentPosition(function(pos){
+      gpsSpinner.classList.remove("show");
+      renderRankedBooths(pos.coords.latitude, pos.coords.longitude, "gps", "", pos.coords.accuracy, false);
+    }, function(err){
+      gpsSpinner.classList.remove("show");
+      var msg = err && err.code === 1
+        ? "Location permission was denied."
+        : "Could not determine your current GPS position.";
+      renderGpsFallback(msg);
+    }, { enableHighAccuracy:true, timeout:10000, maximumAge:60000 });
+  }
+
+  gpsBtn.addEventListener("click", requestGpsLocation);
+
+  if(nearCitySelect){
+    nearCitySelect.addEventListener("change", function(){
+      var label = nearCitySelect.value;
+      if(!label) return;
+      var found = NEAR_CITY_COORDS.filter(function(c){ return c.label === label; })[0];
+      if(!found) return;
+      gpsSpinner.classList.remove("show");
+      renderRankedBooths(found.lat, found.lng, "city", found.label, null, false);
+    });
+  }
+
+  gpsResult.addEventListener("click", function(e){
+    var changeBtn = e.target.closest ? e.target.closest(".js-change-loc") : null;
+    if(changeBtn){
+      if(nearSelectorCard) nearSelectorCard.style.display = "";
+      if(nearCitySelect) nearCitySelect.value = "";
+      return;
+    }
+
+    var refreshBtn = e.target.closest ? e.target.closest(".js-refresh-gps") : null;
+    if(refreshBtn){ requestGpsLocation(); return; }
+
+    var toggleBtn = e.target.closest ? e.target.closest(".js-toggle-all-near") : null;
+    if(toggleBtn && lastNearState){
+      renderRankedBooths(lastNearState.uLat, lastNearState.uLng, lastNearState.mode, lastNearState.cityLabel, lastNearState.accuracyMeters, !lastNearState.showAll);
+      return;
+    }
+
+    var allBtn = e.target.closest ? e.target.closest(".js-go-all") : null;
+    if(allBtn){
+      activateTab("booths", true);
+      history.replaceState(null, "", "#booths");
+    }
+  });
+
+  /* ---- TAB 3: All Booths (#booths) ---- */
+  var cityChipsEl=$("#cityChips"), areaFilter=$("#areaFilter"), areaClear=$("#areaClear"), allBoothsList=$("#allBoothsList");
+  var selectedCity = "ALL";
+
+  function renderCityChips(){
+    var html = '<button type="button" class="chip' + (selectedCity==="ALL" ? " active" : "") + '" data-city="ALL">All Cities (18 Booths)</button>';
+    CITY_GROUPS.forEach(function(g){
+      html += '<button type="button" class="chip' + (selectedCity===g.city ? " active" : "") + '" data-city="' + esc(g.city) + '">' + esc(g.city) + ' (' + g.count + ')</button>';
+    });
+    cityChipsEl.innerHTML = html;
+  }
+
+  function renderAllBooths(){
+    var q = (areaFilter.value || "").trim().toLowerCase();
+    areaClear.classList.toggle("show", q.length > 0);
+
+    var groupsHtml = "";
+    CITY_GROUPS.forEach(function(g){
+      if(selectedCity !== "ALL" && selectedCity !== g.city) return;
+      var booths = BOOTHS_18.filter(function(b){
+        if(b.city !== g.city) return false;
+        if(!q) return true;
+        var hay = (b.no + " " + b.code + " " + b.city + " " + b.venue + " " + b.addr).toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+      if(!booths.length) return;
+
+      var cardsHtml = booths.map(function(b){
+        var mapUrl = mapsDirUrl(b, b.venue + ", " + b.addr);
+        var waUrl = waBoothUrl({
+          boothLabel: "Booth " + b.no,
+          city: b.city,
+          address: b.venue + ", " + b.addr,
+          date: b.dates,
+          timing: b.timings,
+          mapUrl: mapUrl
+        });
+        return '<article class="booth-card">' +
+          '<div>' +
+            '<div class="booth-card-top">' +
+              '<span class="booth-pill">Booth ' + esc(b.no) + '</span>' +
+              '<span class="booth-timing">' + esc(b.timings) + '</span>' +
+            '</div>' +
+            '<div class="booth-venue" style="margin-top:.55rem">' + esc(b.venue) + '</div>' +
+            '<div class="booth-address" style="margin-top:.25rem">' + esc(b.addr) + '</div>' +
+          '</div>' +
+          '<div class="booth-card-actions">' +
+            '<a class="btn btn-pink" href="' + esc(mapUrl) + '" target="_blank" rel="noopener">🗺️ Map Directions</a>' +
+            '<a class="btn btn-wa" href="' + esc(waUrl) + '" target="_blank" rel="noopener">💬 WhatsApp</a>' +
+          '</div>' +
+        '</article>';
+      }).join("");
+
+      groupsHtml += '<section class="city-group">' +
+        '<button type="button" class="city-head" aria-expanded="true">' +
+          '<div class="city-head-left">' +
+            '<div class="city-title-row">' +
+              '<span class="city-name">' + esc(g.city) + '</span>' +
+              '<span class="city-badge">' + booths.length + (booths.length===1 ? ' Booth' : ' Booths') + ' · ' + esc(g.range) + '</span>' +
+            '</div>' +
+            '<div class="city-dates">🗓️ ' + esc(g.dates) + ' · 08:00 AM – 08:00 PM</div>' +
+          '</div>' +
+          '<svg class="city-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>' +
+        '</button>' +
+        '<div class="city-body">' + cardsHtml + '</div>' +
+      '</section>';
+    });
+
+    if(!groupsHtml){
+      groupsHtml = '<div class="empty-state"><h3>No booths match your filter</h3><p>Try clearing the keyword filter or selecting "All Cities (18 Booths)".</p></div>';
+    }
+    allBoothsList.innerHTML = groupsHtml;
+  }
+
+  cityChipsEl.addEventListener("click", function(e){
+    var chip = e.target.closest ? e.target.closest(".chip") : null;
+    if(!chip) return;
+    selectedCity = chip.getAttribute("data-city") || "ALL";
+    renderCityChips();
+    renderAllBooths();
+  });
+  areaFilter.addEventListener("input", renderAllBooths);
+  areaClear.addEventListener("click", function(){ areaFilter.value=""; renderAllBooths(); areaFilter.focus(); });
+  allBoothsList.addEventListener("click", function(e){
+    var head = e.target.closest ? e.target.closest(".city-head") : null;
+    if(!head) return;
+    var grp = head.parentElement;
+    var collapsed = grp.classList.toggle("collapsed");
+    head.setAttribute("aria-expanded", collapsed ? "false" : "true");
+  });
+
+  /* ---- Video Guide Collapsible Toggle ---- */
+  var videoGuideCard=$("#videoGuideCard"), videoGuideToggle=$("#videoGuideToggle");
+  if(videoGuideCard && videoGuideToggle){
+    videoGuideToggle.addEventListener("click", function(){
+      var collapsed = videoGuideCard.classList.toggle("collapsed");
+      videoGuideToggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    });
+  }
+
+  /* ---- Initial Render ---- */
+  renderCityChips();
+  renderAllBooths();
+  syncFromHash();
+})();
+</script>
+</body>
+</html>
