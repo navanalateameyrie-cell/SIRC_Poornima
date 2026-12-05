@@ -778,7 +778,7 @@
         <form class="search-form" id="voterSearchForm" autocomplete="off">
           <div class="input-wrap">
             <svg class="ic-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
-            <input id="voterInput" class="search-input" type="text" inputmode="text" placeholder="e.g. FCS-10786, 10786, or 98XXXXXXXX" aria-label="Membership number or mobile number" />
+            <input id="voterInput" class="search-input" type="text" inputmode="text" placeholder="Enter Membership No. (e.g., FCS-10786) or 10-digit Mobile No." aria-label="Membership number or mobile number" />
             <button type="button" class="clear-btn" id="voterClear" aria-label="Clear search">&times;</button>
           </div>
           <button type="submit" class="btn btn-pink">
@@ -786,7 +786,7 @@
             Search
           </button>
         </form>
-        <p class="search-hint">Instant lookup — ignores spaces, hyphens, and +91.</p>
+        <p class="search-hint">Enter your complete Membership ID or registered Mobile No. and click Search.</p>
       </div>
       <div id="voterResult" aria-live="polite"></div>
     </div>
@@ -1228,7 +1228,7 @@
       var pk=normPhone(q);
       if(pk.length===10 && byPhone[pk]) hits=byPhone[pk].slice();
     }
-    if(!hits.length && digits.length>=1 && digits.length<=9 && byMemNum[digits]){
+    if(!hits.length && mk === digits && digits.length>=4 && digits.length<=9 && byMemNum[digits]){
       hits=byMemNum[digits].slice();
     }
     return hits;
@@ -1318,18 +1318,22 @@
   }
   function runVoterSearch(){
     var q = voterInput.value;
+    var trimmed = q.trim();
     voterClear.classList.toggle("show", q.length > 0);
-    if(!q.trim()){
+    if(!trimmed || normMem(trimmed).length < 4){
       setFormVisible(true);
-      voterResult.innerHTML="";
+      voterResult.innerHTML =
+        '<div class="empty-state" style="margin-top:1rem">' +
+          '<p style="margin:0;color:var(--maroon);font-weight:600">Please enter your full Membership No. (e.g., FCS-10786) or 10-digit Mobile No.</p>' +
+        '</div>';
       return;
     }
-    var hits = lookupVoter(q);
+    var hits = lookupVoter(trimmed);
     if(!hits.length){
       setFormVisible(true);
       voterResult.innerHTML =
         '<div class="empty-state" style="margin-top:1rem">' +
-          '<h3>No match found for “' + esc(q.trim()) + '”</h3>' +
+          '<h3>No match found for “' + esc(trimmed) + '”</h3>' +
           '<p>Please verify your Membership No. (e.g. ACS-12345 / FCS-10786) or 10-digit Phone Number, or call the campaign helpline <a href="tel:+918148906831" style="color:var(--pink-deep);font-weight:700">81489 06831</a>.</p>' +
         '</div>';
       return;
@@ -1342,13 +1346,23 @@
     try{ voterResult.scrollIntoView({ behavior:"smooth", block:"nearest" }); }catch(e){}
   }
 
-  var searchTimer = null;
   voterInput.addEventListener("input", function(){
-    clearTimeout(searchTimer);
-    searchTimer = setTimeout(runVoterSearch, 140);
+    voterClear.classList.toggle("show", voterInput.value.length > 0);
+  });
+  voterInput.addEventListener("keydown", function(e){
+    if(e.key === "Enter"){
+      e.preventDefault();
+      runVoterSearch();
+    }
   });
   voterForm.addEventListener("submit", function(e){ e.preventDefault(); runVoterSearch(); });
-  voterClear.addEventListener("click", function(){ setFormVisible(true); voterInput.value=""; runVoterSearch(); voterInput.focus(); });
+  voterClear.addEventListener("click", function(){
+    setFormVisible(true);
+    voterInput.value="";
+    voterResult.innerHTML="";
+    voterClear.classList.remove("show");
+    voterInput.focus();
+  });
   voterResult.addEventListener("click", function(e){
     var copyBtn = e.target.closest ? e.target.closest(".js-copy-card") : null;
     if(copyBtn){ copyText(copyBtn.getAttribute("data-copy") || ""); return; }
