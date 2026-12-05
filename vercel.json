@@ -8,13 +8,23 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/find-my-booth",
+      "destination": "/know-your-polling-booth-2026",
+      "permanent": true
+    },
+    {
+      "source": "/find-my-booth.html",
+      "destination": "/know-your-polling-booth-2026",
+      "permanent": true
+    },
+    {
       "source": "/booth-locator",
-      "destination": "/find-my-booth",
+      "destination": "/know-your-polling-booth-2026",
       "permanent": true
     },
     {
       "source": "/booth-locator.html",
-      "destination": "/find-my-booth",
+      "destination": "/know-your-polling-booth-2026",
       "permanent": true
     }
   ]
