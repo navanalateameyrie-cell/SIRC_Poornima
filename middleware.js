@@ -6,7 +6,7 @@
 export const config = {
   // Run on everything EXCEPT the coming-soon page and the favicon
   // (so the wall page and its tab icon always load, and there is no redirect loop).
-  matcher: ['/((?!coming-soon|favicon\\.svg).*)'],
+  matcher: ['/((?!coming-soon|favicon\\.svg|admin-broadcast|api/).*)'],
 };
 
 const COOKIE = 'site_preview=true; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800';

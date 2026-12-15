@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Member Booth Broadcaster · Admin</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<meta name="theme-color" content="#4A1426" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+  :root{
+    --maroon:#4A1426; --maroon-deep:#3D0F1E; --pink:#E91E8C; --pink-deep:#C81D77;
+    --gold:#F7C631; --gold-deep:#E5A922; --cream:#FDF7E2; --line:#e7dcc6; --muted:#5b5b5b;
+    --ok:#15803d; --err:#b91c1c; --teal:#0D7C96;
+    --head:"Poppins",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; font-family:var(--body); color:#222; background:#f4eedf; -webkit-font-smoothing:antialiased}
+  a{color:var(--teal)}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 16px}
+  header{background:linear-gradient(135deg,var(--maroon),var(--maroon-deep)); color:#fff; padding:1rem 0}
+  header .wrap{display:flex; align-items:center; justify-content:space-between; gap:1rem}
+  header b{font-family:var(--head); font-weight:800}
+  header .sub{font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold)}
+  .btn{display:inline-flex; align-items:center; gap:.45rem; font-family:var(--head); font-weight:700; font-size:.9rem; cursor:pointer; padding:.7rem 1.2rem; border-radius:10px; border:none; transition:.15s; min-height:44px}
+  .btn:disabled{opacity:.5; cursor:not-allowed}
+  .btn-pink{background:linear-gradient(135deg,var(--pink),var(--pink-deep)); color:#fff}
+  .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-deep)); color:var(--maroon-deep)}
+  .btn-ghost{background:#fff; color:var(--maroon); border:1.5px solid var(--line)}
+  .btn-stop{background:#fff; color:var(--err); border:1.5px solid #f3c2c2}
+  .card{background:#fff; border:1px solid var(--line); border-radius:14px; padding:1.2rem; box-shadow:0 8px 24px rgba(61,15,30,.06)}
+  /* Gate */
+  #gate{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px}
+  #gate .card{width:100%; max-width:380px; text-align:center}
+  #gate h1{font-family:var(--head); color:var(--maroon); margin:.2rem 0 .3rem; font-size:1.3rem}
+  #gate p{color:var(--muted); font-size:.9rem; margin:0 0 1.1rem}
+  input[type=password],input[type=text]{width:100%; padding:.8rem 1rem; border:1.5px solid var(--line); border-radius:10px; font-size:1rem; min-height:48px; font-family:var(--body)}
+  input:focus{outline:2px solid rgba(233,30,140,.3); border-color:var(--pink)}
+  .gate-err{display:none; color:var(--err); font-size:.85rem; margin-top:.6rem}
+  .gate-err.show{display:block}
+  /* App */
+  #app{display:none; padding:1.4rem 0 3rem}
+  section{margin-top:1.3rem}
+  h2{font-family:var(--head); color:var(--maroon); font-size:1.05rem; margin:0 0 .8rem}
+  .row{display:flex; flex-wrap:wrap; gap:.7rem; align-items:center}
+  .cards{display:grid; grid-template-columns:repeat(5,1fr); gap:.8rem}
+  .stat{background:#fff; border:1px solid var(--line); border-radius:12px; padding:.9rem; text-align:center}
+  .stat .n{font-family:var(--head); font-weight:800; font-size:1.5rem; color:var(--maroon)}
+  .stat .l{font-size:.68rem; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); margin-top:.15rem}
+  .stat.valid .n{color:var(--ok)} .stat.evote .n{color:var(--teal)} .stat.invalid .n{color:var(--err)}
+  .notice{background:#fff7e6; border:1px solid #f1d58a; border-radius:10px; padding:.8rem 1rem; font-size:.86rem; color:#6b4e00; margin-top:.8rem}
+  .filebox{border:2px dashed var(--line); border-radius:12px; padding:1.3rem; text-align:center; background:#fff}
+  .filebox input{display:none}
+  .progress{height:12px; background:#eee; border-radius:999px; overflow:hidden; margin:.8rem 0}
+  .progress > i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--pink),var(--gold)); transition:width .2s}
+  .tablewrap{overflow:auto; border:1px solid var(--line); border-radius:12px; background:#fff; max-height:60vh}
+  table{border-collapse:collapse; width:100%; font-size:.82rem}
+  th,td{padding:.55rem .6rem; border-bottom:1px solid var(--line); vertical-align:top; text-align:left}
+  th{position:sticky; top:0; background:var(--maroon); color:#fff; font-family:var(--head); font-weight:600; font-size:.72rem; z-index:1}
+  tr.invalid td{background:#fff4f4}
+  .msg{white-space:pre-wrap; font-size:.78rem; color:#333; max-width:420px}
+  .pill{display:inline-block; font-family:var(--head); font-weight:700; font-size:.66rem; padding:.2rem .5rem; border-radius:999px}
+  .pill.phys{background:rgba(247,198,49,.2); color:#8a6400}
+  .pill.online{background:rgba(13,124,150,.15); color:var(--teal)}
+  .pill.bad{background:#fde1e1; color:var(--err)}
+  .st{font-family:var(--head); font-weight:700; font-size:.76rem}
+  .st.ok{color:var(--ok)} .st.fail{color:var(--err)} .st.wait{color:var(--muted)} .st.skip{color:#999}
+  .muted{color:var(--muted); font-size:.85rem}
+  @media(max-width:720px){ .cards{grid-template-columns:repeat(2,1fr)} .msg{max-width:260px} }
+</style>
+</head>
+<body>
+
+<!-- ADMIN GATE -->
+<div id="gate">
+  <form class="card" id="gateForm" autocomplete="off">
+    <div class="sub" style="color:var(--pink);font-family:var(--head);font-weight:700;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase">Admin Access</div>
+    <h1>Member Booth Broadcaster</h1>
+    <p>Enter the admin PIN to continue.</p>
+    <input id="pin" type="password" placeholder="Admin PIN" aria-label="Admin PIN" />
+    <div style="margin-top:.8rem"><button class="btn btn-pink" style="width:100%" type="submit" id="gateBtn">Unlock</button></div>
+    <div class="gate-err" id="gateErr">Incorrect PIN. Please try again.</div>
+  </form>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <header>
+    <div class="wrap">
+      <div><b>Member Booth Broadcaster</b><div class="sub">WhatsApp · Informational Notice</div></div>
+      <button class="btn btn-ghost" id="logout" type="button">Lock</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="appMain">
+    <div class="notice">
+      <b>Compliance:</b> Send only to members who have <b>opted in</b> to receive WhatsApp updates. Messages use your Meta-approved template and are strictly informational (schedule &amp; location only).
+    </div>
+
+    <section>
+      <h2>1 · Upload member list</h2>
+      <div class="filebox">
+        <p class="muted" style="margin:.2rem 0 .9rem">Upload a <b>.csv</b> or <b>.xlsx</b> file with the required columns.</p>
+        <div class="row" style="justify-content:center">
+          <label class="btn btn-pink" for="file">Choose File</label>
+          <input id="file" type="file" accept=".csv,.xlsx,.xls" />
+          <button class="btn btn-gold" type="button" id="sample">Download Sample CSV</button>
+        </div>
+        <div class="muted" id="fileName" style="margin-top:.8rem"></div>
+      </div>
+      <div class="notice" style="display:none" id="colErr"></div>
+    </section>
+
+    <section id="summarySec" style="display:none">
+      <h2>2 · Summary</h2>
+      <div class="cards">
+        <div class="stat"><div class="n" id="cTotal">0</div><div class="l">Total</div></div>
+        <div class="stat valid"><div class="n" id="cValid">0</div><div class="l">Valid Numbers</div></div>
+        <div class="stat"><div class="n" id="cPhys">0</div><div class="l">Physical Booth</div></div>
+        <div class="stat evote"><div class="n" id="cEvote">0</div><div class="l">e-Voting</div></div>
+        <div class="stat invalid"><div class="n" id="cBad">0</div><div class="l">Invalid No.</div></div>
+      </div>
+    </section>
+
+    <section id="sendSec" style="display:none">
+      <h2>3 · Preview &amp; send</h2>
+      <div class="row">
+        <button class="btn btn-pink" id="sendBtn" type="button">Send to Valid Members</button>
+        <button class="btn btn-stop" id="stopBtn" type="button" style="display:none">Stop</button>
+        <span class="muted" id="sendStatus"></span>
+      </div>
+      <div class="progress"><i id="bar"></i></div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>#</th><th>Member</th><th>Phone (to)</th><th>Mode</th><th>Message Preview</th><th>Status</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(s){return document.querySelector(s)};
+  var PIN='';
+  var contacts=[]; // {idx,name,memberId,serialNo,date,boothRaw,booth,location,phoneRaw,phone,online,valid,msg,el,status}
+  var sending=false, stopFlag=false;
+
+  // ---------- Admin gate ----------
+  $('#gateForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var pin=($('#pin').value||'').trim();
+    if(!pin){ $('#pin').focus(); return; }
+    var btn=$('#gateBtn'); btn.disabled=true; btn.textContent='Checking…';
+    fetch('/api/send-whatsapp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:pin,action:'verify'})})
+      .then(function(r){return r.json().catch(function(){return {};});})
+      .then(function(d){
+        btn.disabled=false; btn.textContent='Unlock';
+        if(d && d.ok){ PIN=pin; $('#gate').style.display='none'; $('#app').style.display='block'; }
+        else { $('#gateErr').classList.add('show'); $('#pin').value=''; $('#pin').focus(); }
+      })
+      .catch(function(){ btn.disabled=false; btn.textContent='Unlock'; $('#gateErr').textContent='Server error. Try again.'; $('#gateErr').classList.add('show'); });
+  });
+  $('#logout').addEventListener('click',function(){ PIN=''; contacts=[]; location.reload(); });
+
+  // ---------- Helpers ----------
+  var REQUIRED=['MemberName','Phone','MemberID','SerialNo','PollingDate','PollingBooth','PollingLocation'];
+  function normPhone(v){
+    var d=String(v==null?'':v).replace(/[^\d]/g,'').replace(/^0+/,'');
+    if(d.length===10) d='91'+d;
+    return d;
+  }
+  function validPhone(d){ return /^91\d{10}$/.test(d); }
+  function isOnline(booth){ return /^(evote|e-?vote|online|remote)/i.test(String(booth||'').trim()); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+
+  function buildMessage(c){
+    return 'Dear CS '+c.name+',\n\n'
+      +'Warm greetings from *CS Poornima Nattery Srinivasan*! For your convenience, here are your assigned schedule and location details for the upcoming 15th Regional & Central Council Elections of the ICSI (SIRC):\n\n'
+      +'👤 *Member Name:* '+c.name+'\n'
+      +'🆔 *Member ID:* '+c.memberId+'\n'
+      +'🔢 *Serial No.:* '+c.serialNo+'\n'
+      +'🗓️ *Date & Timings:* '+c.date+'\n'
+      +'🏛️ *Assigned Booth:* '+c.booth+'\n'
+      +'📍 *Location / Mode:* '+c.location+'\n\n'
+      +'🔍 *Verify Booth & Map:* https://www.csnspoornima.in/know-your-polling-booth-2026\n'
+      +'🌐 *Official Portal:* https://www.csnspoornima.in/\n\n'
+      +'Warm regards,\n*CS Poornima Nattery Srinivasan*';
+  }
+
+  function toContact(row,i){
+    var g=function(k){ return String(row[k]==null?'':row[k]).trim(); };
+    var boothRaw=g('PollingBooth');
+    var online=isOnline(boothRaw);
+    var booth=online ? 'e-Voting (Online)' : boothRaw;
+    var location=online ? 'Online via ICSI e-Voting Portal' : g('PollingLocation');
+    var phone=normPhone(g('Phone'));
+    var c={
+      idx:i+1, name:g('MemberName'), memberId:g('MemberID'), serialNo:g('SerialNo'),
+      date:g('PollingDate'), boothRaw:boothRaw, booth:booth, location:location,
+      phoneRaw:g('Phone'), phone:phone, online:online, valid:validPhone(phone),
+      status:'wait'
+    };
+    c.msg=buildMessage(c);
+    return c;
+  }
+
+  // ---------- Parsing ----------
+  function handleRows(rows){
+    if(!rows || !rows.length){ showColErr('No data rows found in the file.'); return; }
+    var have=Object.keys(rows[0]||{});
+    var missing=REQUIRED.filter(function(k){ return have.indexOf(k)===-1; });
+    if(missing.length){ showColErr('Missing required column(s): <b>'+missing.join(', ')+'</b>. Use the Sample CSV as a guide.'); return; }
+    $('#colErr').style.display='none';
+    contacts=rows.filter(function(r){ return (String(r.MemberName||'').trim()!=='') || (String(r.Phone||'').trim()!==''); })
+                 .map(toContact);
+    render();
+  }
+  function showColErr(html){ var e=$('#colErr'); e.innerHTML='<b>Error:</b> '+html; e.style.display='block'; $('#summarySec').style.display='none'; $('#sendSec').style.display='none'; }
+
+  $('#file').addEventListener('change',function(e){
+    var f=e.target.files && e.target.files[0]; if(!f) return;
+    $('#fileName').textContent=f.name;
+    var ext=(f.name.split('.').pop()||'').toLowerCase();
+    if(ext==='csv'){
+      Papa.parse(f,{header:true, skipEmptyLines:true, transformHeader:function(h){return h.trim();}, complete:function(res){ handleRows(res.data); }});
+    } else {
+      var rd=new FileReader();
+      rd.onload=function(ev){
+        try{
+          var wb=XLSX.read(ev.target.result,{type:'array'});
+          var ws=wb.Sheets[wb.SheetNames[0]];
+          var rows=XLSX.utils.sheet_to_json(ws,{defval:'',raw:false});
+          // trim header keys
+          rows=rows.map(function(r){ var o={}; Object.keys(r).forEach(function(k){ o[String(k).trim()]=r[k]; }); return o; });
+          handleRows(rows);
+        }catch(err){ showColErr('Could not read spreadsheet: '+esc(err.message||err)); }
+      };
+      rd.readAsArrayBuffer(f);
+    }
+  });
+
+  // ---------- Render ----------
+  function render(){
+    var total=contacts.length, valid=0, phys=0, evote=0, bad=0;
+    var tb=$('#rows'); tb.innerHTML='';
+    contacts.forEach(function(c){
+      if(c.valid) valid++; else bad++;
+      if(c.valid){ if(c.online) evote++; else phys++; }
+      var tr=document.createElement('tr');
+      if(!c.valid) tr.className='invalid';
+      var mode = !c.valid ? '<span class="pill bad">Invalid No.</span>'
+               : c.online ? '<span class="pill online">e-Voting</span>'
+               : '<span class="pill phys">Physical</span>';
+      tr.innerHTML='<td>'+c.idx+'</td>'
+        +'<td><b>'+esc(c.name||'-')+'</b><br><span class="muted">'+esc(c.memberId||'')+'</span></td>'
+        +'<td>'+esc(c.valid?c.phone:(c.phoneRaw||'-'))+'</td>'
+        +'<td>'+mode+'</td>'
+        +'<td><div class="msg">'+esc(c.msg)+'</div></td>'
+        +'<td><span class="st '+(c.valid?'wait':'skip')+'">'+(c.valid?'Ready':'Skipped')+'</span></td>';
+      c.el=tr.lastChild.firstChild;
+      tb.appendChild(tr);
+    });
+    $('#cTotal').textContent=total; $('#cValid').textContent=valid;
+    $('#cPhys').textContent=phys; $('#cEvote').textContent=evote; $('#cBad').textContent=bad;
+    $('#summarySec').style.display=''; $('#sendSec').style.display='';
+    $('#sendBtn').disabled = valid===0;
+    $('#sendStatus').textContent = valid? (valid+' valid of '+total+' ready to send') : 'No valid numbers to send';
+    $('#bar').style.width='0%';
+  }
+  function setStatus(c,cls,txt){ if(c.el){ c.el.className='st '+cls; c.el.textContent=txt; } }
+
+  // ---------- Sending ----------
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+  $('#sendBtn').addEventListener('click',async function(){
+    if(sending) return;
+    var targets=contacts.filter(function(c){ return c.valid; });
+    if(!targets.length) return;
+    if(!confirm('Send WhatsApp booth notice to '+targets.length+' member(s)?')) return;
+    sending=true; stopFlag=false;
+    $('#sendBtn').disabled=true; $('#stopBtn').style.display=''; $('#logout').disabled=true;
+    var sent=0, failed=0, done=0;
+    for(var i=0;i<targets.length;i++){
+      if(stopFlag){ break; }
+      var c=targets[i];
+      setStatus(c,'wait','Sending…');
+      try{
+        var r=await fetch('/api/send-whatsapp',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({pin:PIN,contact:{name:c.name,memberId:c.memberId,serialNo:c.serialNo,date:c.date,booth:c.booth,location:c.location,phone:c.phone}})});
+        var d=await r.json().catch(function(){return {ok:false,error:'bad-response'};});
+        if(d && d.ok){ sent++; setStatus(c,'ok','Sent ✓'); }
+        else { failed++; setStatus(c,'fail','Failed: '+(d&&d.error||'error')); }
+      }catch(err){ failed++; setStatus(c,'fail','Failed: network'); }
+      done++;
+      $('#bar').style.width=Math.round(done/targets.length*100)+'%';
+      $('#sendStatus').textContent='Sent '+sent+' · Failed '+failed+' · '+done+'/'+targets.length;
+      await sleep(350); // throttle to respect rate limits
+    }
+    sending=false; $('#stopBtn').style.display='none'; $('#logout').disabled=false; $('#sendBtn').disabled=false;
+    $('#sendStatus').textContent='Done — Sent '+sent+' · Failed '+failed+(stopFlag?' · Stopped':'')+' (of '+targets.length+')';
+  });
+  $('#stopBtn').addEventListener('click',function(){ stopFlag=true; $('#stopBtn').textContent='Stopping…'; });
+
+  // ---------- Sample CSV ----------
+  $('#sample').addEventListener('click',function(){
+    var rows=[
+      REQUIRED.join(','),
+      '"RAJESH KUMAR",9876543210,ACS-12345,101,"17 & 18 December, 2026, 8.00 AM to 8.00 PM",S-3,"Rotary Club, Rotary House of Service, Bangalore Indiranagar, 2143, 16th Main HAL II Stage, Bangalore 560008"',
+      '"PRIYA SHARMA",9123456780,FCS-54321,102,"18 December, 2026, 8.00 AM to 8.00 PM",EVOTE,'
+    ].join('\r\n');
+    var blob=new Blob([rows],{type:'text/csv;charset=utf-8;'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='member-booth-sample.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+})();
+</script>
+</body>
+</html>

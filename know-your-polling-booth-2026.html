@@ -759,6 +759,10 @@
   @media(min-width:720px){ .foot-row{flex-direction:row; align-items:center} }
   .foot-links{display:flex; flex-wrap:wrap; gap:1rem; font-family:var(--head); font-weight:600}
   .foot-links a:hover{color:var(--gold)}
+  .visit-wrap{margin:.65rem 0 0}
+  .visit-pill{display:inline-flex; align-items:center; gap:.5rem; background:rgba(247,198,49,.12); border:1px solid rgba(247,198,49,.3); color:#f1e3ea; font-family:var(--head); font-weight:600; font-size:.8rem; padding:.4rem .9rem; border-radius:999px}
+  .visit-pill svg{width:16px; height:16px; color:var(--gold)}
+  .visit-pill b{color:var(--gold); font-weight:800; font-size:.9rem}
 
   /* Toast */
   .toast{
@@ -1017,6 +1021,10 @@
     <div>
       <strong style="color:#fff;font-family:var(--head)">CS POORNIMA NATTERY SRINIVASAN</strong> · <span style="color:var(--gold)">Ballot No. 11 · SIRC Election 2026</span><br>
       <span>Campaign website for the 15th Regional &amp; Central Council Elections of the ICSI (SIRC). Not an official communication of the Institute.</span>
+      <p class="visit-wrap" id="visitWrap" style="display:none">
+        <span class="visit-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+        <b id="visitCount">—</b> visitors</span>
+      </p>
     </div>
     <div class="foot-links">
       <a href="/">Main Campaign</a>
@@ -1029,6 +1037,7 @@
 
 <!-- Embedded Voter Dataset (window.SIRC_BOOTHS) -->
 <script src="booths.js"></script>
+<script src="/visit-counter.js" defer></script>
 <script>
 (function(){
   "use strict";

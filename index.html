@@ -835,7 +835,7 @@
 
     <div class="notes reveal">
       <ul>
-        <li>Member to be elected for Southern India Regional &amp; Central Council – 7</li>
+        <li>Member to be elected for Southern India Regional - 7 &amp; Central Council – 3</li>
         <li>Members allotted Polling booths can vote from any booth in the SIRC region.</li>
         <li>E-Voting and Electronic Ballot Paper has been introduced for the first time.</li>
         <li>For more details visit <a href="https://www.icsi.edu/election-2026" target="_blank" rel="noopener">www.icsi.edu/election-2026</a>, <a href="https://www.cspoornima.in" target="_blank" rel="noopener">www.cspoornima.in</a></li>
@@ -1101,18 +1101,8 @@
   if(!('IntersectionObserver' in window)){ revealEls.forEach(function(el){ el.classList.add('in'); }); }
   else{ var io=new IntersectionObserver(function(ent){ ent.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.12, rootMargin:'0px 0px -6% 0px'}); revealEls.forEach(function(el){ io.observe(el); }); }
 
-  /* ---- Visitor counter (Vercel Function + KV) ---- */
-  (function(){
-    var elc=$('#visitCount'), wrap=$('#visitWrap'); if(!elc||!wrap) return;
-    var isHit=true;
-    try{ var k='sirc_last_visit', today=new Date().toISOString().slice(0,10);
-      if(localStorage.getItem(k)===today){ isHit=false; } else { localStorage.setItem(k,today); } }catch(e){}
-    fetch('/api/count'+(isHit?'?hit=1':''), {method:isHit?'POST':'GET', cache:'no-store'})
-      .then(function(r){ return r.json(); })
-      .then(function(d){ if(d && typeof d.count==='number'){ try{ elc.textContent=d.count.toLocaleString('en-IN'); }catch(e){ elc.textContent=d.count; } wrap.style.display=''; } })
-      .catch(function(){});
-  })();
 })();
 </script>
+<script src="/visit-counter.js" defer></script>
 </body>
 </html>
